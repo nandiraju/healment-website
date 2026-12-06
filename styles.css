@@ -2190,11 +2190,10 @@ html[data-theme="midnight"] .atlas-stage {
   border-radius: 18px;
   background: var(--ink-primary);
   color: var(--bg-base);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: box-shadow 0.3s ease;
 }
 
-.store-btn:hover {
-  transform: translateY(-3px);
+.store-btn:not(.sb-ready):hover {
   box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.3);
 }
 
@@ -2208,7 +2207,7 @@ html[data-theme="midnight"] .atlas-stage {
   line-height: 1.15;
 }
 
-.store-btn span {
+.store-btn div > span {
   display: block;
   font-size: 0.68rem;
   opacity: 0.78;
@@ -2216,6 +2215,112 @@ html[data-theme="midnight"] .atlas-stage {
 
 .store-btn strong {
   font-size: 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   Cube flip on hover (cube.js). Rest state is flat; the 3D context only exists in .sb-anim.
+   -------------------------------------------------------------------------- */
+.store-btn.sb-ready {
+  position: relative;
+  padding: 0;
+  background: transparent;
+  box-shadow:
+    0 calc(6px + 12px * var(--lift, 0)) calc(14px + 20px * var(--lift, 0)) -12px
+    rgba(0, 0, 0, calc(0.16 + 0.16 * var(--lift, 0)));
+  transition: none;
+}
+
+.sb-cube {
+  position: relative;
+  display: block;
+  border-radius: 18px;
+}
+
+.sb-face {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 24px;
+  border-radius: 18px;
+  pointer-events: none; /* the faces never take the mouse: .sb-hit does */
+}
+
+.sb-front {
+  position: relative;
+  background: var(--ink-primary);
+  color: var(--bg-base);
+}
+
+.sb-back {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  background: var(--accent-grad);
+  color: #fff;
+  white-space: nowrap;
+}
+
+.sb-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border-radius: 18px;
+}
+
+/* settled on the second face (flat, no 3D) */
+.store-btn.sb-at-back .sb-front { visibility: hidden; }
+.store-btn.sb-at-back .sb-back { visibility: visible; }
+
+/* in motion: build the 3D space, drop it again the moment the spring settles */
+.store-btn.sb-anim {
+  perspective: 700px;
+  perspective-origin: 50% 50%;
+}
+
+.store-btn.sb-anim .sb-cube {
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transform: translateZ(calc(var(--sb-h, 56px) * -0.5 - var(--dip, 0) * 1px)) rotateX(calc(var(--a, 0) * -1deg));
+  will-change: transform;
+}
+
+.store-btn.sb-anim .sb-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.store-btn.sb-anim .sb-front {
+  visibility: visible;
+  transform: translateZ(calc(var(--sb-h, 56px) * 0.5));
+}
+
+.store-btn.sb-anim .sb-back {
+  visibility: visible;
+  transform: rotateX(90deg) translateZ(calc(var(--sb-h, 56px) * 0.5));
+}
+
+/* light and shade while a face turns (decorative layers, no blur or clipping) */
+.store-btn.sb-anim .sb-front::after,
+.store-btn.sb-anim .sb-back::after,
+.store-btn.sb-anim .sb-face::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.store-btn.sb-anim .sb-front::after { background: #000; opacity: var(--shade-front, 0); }
+.store-btn.sb-anim .sb-back::after { background: #000; opacity: var(--shade-back, 0); }
+
+.store-btn.sb-anim .sb-face::before {
+  background: linear-gradient(180deg, transparent 18%, rgba(255, 255, 255, 0.34) 50%, transparent 82%);
+  opacity: calc(var(--sheen, 0) * 0.9);
+}
+
+.store-btn:focus-visible {
+  outline: 2px solid var(--accent-solid);
+  outline-offset: 3px;
 }
 
 .calm-newsletter {
@@ -2288,10 +2393,13 @@ html[data-theme="midnight"] .atlas-stage {
 
 .footer-links {
   display: flex;
-  gap: 24px;
+  flex-wrap: wrap;
+  gap: 8px 24px;
   font-size: 0.88rem;
   color: var(--ink-secondary);
 }
+
+.footer-links a { white-space: nowrap; }
 
 .footer-links a:hover {
   color: var(--ink-primary);
@@ -2720,6 +2828,32 @@ html[data-theme="midnight"] .finale-scenic.is-loaded {
     color-mix(in srgb, var(--bg-base) 92%, transparent) 100%
   );
 }
+
+/* The steam train rides along the very bottom edge of the page, full width */
+.footer-train {
+  position: relative;
+  width: 100%;
+  min-height: calc(162px * 1.15); /* the train's own stage height at scale 1.15, reserved so nothing shifts when it loads */
+  margin-top: 10px;
+  pointer-events: none;
+}
+
+.footer-train realistic-train {
+  display: block;
+  width: 100%;
+  pointer-events: auto; /* the brand carriage is a link */
+}
+
+@media (max-width: 699px) {
+  .footer-train { min-height: calc(162px * 0.8); }
+}
+
+/* legible over the scenic background */
+.finale .footer-copy,
+.finale .footer-brand p { color: var(--ink-secondary); }
+
+/* the rail sits flush with the bottom edge of the page */
+.finale .site-footer { padding-bottom: 0; }
 
 /* Footer Author & Creator Backlinks */
 .footer-author {

@@ -15,7 +15,7 @@ Static site (no build step, hosted on GitHub Pages). Open `index.html` through a
 | `404.html` | Shown when a page is not found |
 
 Every page loads the same `styles.css` (colours, fonts, header, footer, buttons). The home page adds `motion.css`,
-`app.js`, `motion.js`, `breath.js` (the interactive breathing scene) and `atlas.js` (the 3D Emotional Atlas). The secondary pages add only `pages.css` (page body styles) and `pages.js` (the colour
+`app.js`, `motion.js`, `breath.js` (the interactive breathing scene), `atlas.js` (the 3D Emotional Atlas), `train.js` (the footer train) and `cube.js` (the store button flip). The secondary pages add only `pages.css` (page body styles) and `pages.js` (the colour
 mood switcher). `404.html` uses root-relative paths because it can be served from any address.
 
 The visitor's chosen colour mood (Dawn, Forest, Dusk or Midnight) is saved in the browser under `healment_atmosphere`
@@ -33,6 +33,11 @@ and applied on every page.
 - On phones the heaviest paint effects (backdrop blur, SVG glow, one background orb) are switched off in `motion.css`.
 - Pressing Begin in the breathing section opens the scene full screen (`breath.js`, styles at the end of `styles.css`).
   Esc, the close button or End session leaves it.
+- The App Store and Google Play buttons flip like a cube on hover (`cube.js`): a spring-driven 3D turn that is built
+  only while it moves and flattened again once it settles. Touch screens and reduced-motion visitors keep the plain button.
+- The steam train along the bottom edge of the footer is the `<realistic-train>` component in `train.js`. It is only
+  defined when the footer is about to scroll into view, only animates while it is on screen, stays still for visitors
+  who prefer reduced motion, and its time of day follows the chosen colour mood.
 - The page uses the normal system cursor. There are no custom cursor effects.
 
 ## Scripts
