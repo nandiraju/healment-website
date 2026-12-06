@@ -1,59 +1,109 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="midnight">
 <head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KXBGJLKK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HealMent — A Quieter Sky for Your Mind</title>
-  <meta name="description" content="HealMent is a poetic, science-backed mobile sanctuary for breathwork, inner weather check-ins, mindful journaling, 200+ guided prompts, and restorative sleep." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+<meta name="description" content="HealMent is a poetic, science-backed mobile sanctuary for breathwork, inner weather check-ins, mindful journaling, 200+ guided prompts, and restorative sleep." />
+  <link rel="canonical" href="https://healment.cend.in/" />
+  <meta name="theme-color" content="#0b0e1c" />
+  <meta name="apple-itunes-app" content="app-id=1658941963" />
+
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="HealMent" />
+  <meta property="og:url" content="https://healment.cend.in/" />
   <meta property="og:title" content="HealMent — A Quieter Sky for Your Mind" />
   <meta property="og:description" content="HealMent turns daily stress into gentle rituals — breathwork, inner-weather check-ins, mindful journaling, and restorative soundscapes." />
-  <meta property="og:image" content="assets/screenshots/ios/01_today_midnight.webp" />
-  <link rel="preload" as="image" href="assets/screenshots/ios/01_today_midnight.webp" type="image/webp" />
-  <link rel="preload" as="image" href="assets/backgrounds/lake-night.svg" type="image/svg+xml" />
-  <link rel="icon" type="image/svg+xml" href="assets/images/logo-healment.svg" />
+  <meta property="og:image" content="https://healment.cend.in/assets/images/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:alt" content="HealMent: breathwork, mood check-ins and journaling in a calm night-sky app" />
+<meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="HealMent — A Quieter Sky for Your Mind" />
+  <meta name="twitter:description" content="HealMent turns daily stress into gentle rituals — breathwork, inner-weather check-ins, mindful journaling, and restorative soundscapes." />
+  <meta name="twitter:image" content="https://healment.cend.in/assets/images/og-image.jpg" />
+<meta name="twitter:image:alt" content="HealMent: breathwork, mood check-ins and journaling in a calm night-sky app" />
 
-  <!-- Editorial & Modern Typography -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo-healment.svg" />
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png" />
+
+  <!-- Fonts are hosted here (no third-party request); the two used above the fold are preloaded -->
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/plus-jakarta-sans-latin.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/instrument-serif-latin.woff2" crossorigin />
 
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="motion.css" />
   <script>
-    // Flag JS + motion preference before first paint so the preloader / pre-hidden states never flash.
+    // Apply the visitor's saved colour mood before first paint (shared with the other pages)
+    try { var t = localStorage.getItem('healment_atmosphere'); if (/^(dawn|forest|dusk|midnight)$/.test(t)) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  </script>
+  <script>
+    // Flag JS + motion preference before first paint so pre-hidden states never flash.
     (function (d) {
       d.classList.add('js');
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion-ok', 'is-loading');
-      // Failsafe: if the motion scripts fail to load or run, never leave the page locked behind the preloader.
-      window.addEventListener('load', function () {
-        setTimeout(function () {
-          if (!d.classList.contains('is-loading')) return;
-          d.classList.remove('is-loading', 'motion-ok');
-          var pl = document.getElementById('preloader');
-          if (pl) pl.remove();
-        }, 6000);
-      });
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion-ok');
+      // Failsafe: if the motion scripts fail to load or run, still reveal the decorative layers.
+      setTimeout(function () { d.classList.add('motion-ready'); }, 3000);
     })(document.documentElement);
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://healment.cend.in/#website",
+        "url": "https://healment.cend.in/",
+        "name": "HealMent",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://healment.cend.in/#author" }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://healment.cend.in/#webpage",
+        "url": "https://healment.cend.in/",
+        "name": "HealMent — A Quieter Sky for Your Mind",
+        "description": "HealMent is a poetic, science-backed mobile sanctuary for breathwork, inner weather check-ins, mindful journaling, 200+ guided prompts, and restorative sleep.",
+        "isPartOf": { "@id": "https://healment.cend.in/#website" },
+        "about": { "@id": "https://healment.cend.in/#app" },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "MobileApplication",
+        "@id": "https://healment.cend.in/#app",
+        "name": "HealMent",
+        "applicationCategory": "HealthApplication",
+        "operatingSystem": "iOS, Android",
+        "description": "HealMent is a poetic, science-backed mobile sanctuary for breathwork, inner weather check-ins, mindful journaling, 200+ guided prompts, and restorative sleep.",
+        "image": "https://healment.cend.in/assets/images/og-image.jpg",
+        "url": "https://healment.cend.in/",
+        "installUrl": [
+          "https://apps.apple.com/us/app/healment/id1658941963",
+          "https://play.google.com/store/apps/details?id=srikanth.mobileapps.healment"
+        ],
+        "author": { "@id": "https://healment.cend.in/#author" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://healment.cend.in/#author",
+        "name": "Srikanth Nandiraju",
+        "url": "https://srikanth.nandiraju.com/"
+      }
+    ]
+  }
   </script>
 </head>
 <body>
 
-  <!-- Opening Breath Preloader -->
-  <div class="preloader" id="preloader" aria-hidden="true">
-    <div class="pl-panel pl-panel-top"></div>
-    <div class="pl-panel pl-panel-bottom"></div>
-    <div class="pl-center">
-      <div class="pl-lotus-wrap">
-        <span class="pl-ring"></span>
-        <span class="pl-ring pl-ring-2"></span>
-        <svg class="art-svg pl-lotus" data-art="bloom" data-grad="grad-iridescent" viewBox="0 0 256 256"></svg>
-      </div>
-      <p class="pl-word" id="plWord">breathe in</p>
-      <div class="pl-meter"><span class="pl-meter-fill" id="plMeter"></span></div>
-      <span class="pl-count" id="plCount">000</span>
-    </div>
-  </div>
 
   <!-- Scroll progress filament -->
   <div class="scroll-filament" aria-hidden="true"><span class="scroll-filament-fill"></span></div>
@@ -129,6 +179,19 @@
     <div class="aurora-orb aurora-orb-2"></div>
     <div class="aurora-orb aurora-orb-3"></div>
     <div class="grain-overlay"></div>
+  </div>
+
+  <!-- Birds that glide across the page as you scroll (see buildBirds in motion.js) -->
+  <div class="sky-birds" aria-hidden="true">
+    <div class="sky-flock" data-top="19" data-idle="46" style="--s:168px">
+      <div class="sky-flock-flip"><svg class="art-svg" data-art="29" data-grad="grad-dawn" viewBox="0 0 256 256"></svg></div>
+    </div>
+    <div class="sky-flock" data-dir="-1" data-top="52" data-idle="28" style="--s:104px">
+      <div class="sky-flock-flip"><svg class="art-svg" data-art="29" data-grad="grad-dawn" viewBox="0 0 256 256"></svg></div>
+    </div>
+    <div class="sky-flock" data-top="76" data-idle="62" style="--s:78px">
+      <div class="sky-flock-flip"><svg class="art-svg" data-art="29" data-grad="grad-dawn" viewBox="0 0 256 256"></svg></div>
+    </div>
   </div>
 
   <!-- Floating Glassmorphic Navigation -->
@@ -460,7 +523,6 @@
             </div>
             <div class="bento-diorama diorama-stillness" aria-hidden="true">
               <svg class="art-svg draw-scroll sc-rainbow" data-art="46" data-grad="grad-dawn" viewBox="0 0 256 256"></svg>
-              <svg class="art-svg draw-scroll sc-birds" data-art="29" data-grad="grad-dawn" viewBox="0 0 256 256"></svg>
               <svg class="art-svg draw-scroll sc-lotus" data-art="bloom" data-grad="grad-gold" viewBox="0 0 256 256"></svg>
               <svg class="art-svg draw-scroll sc-boat" data-art="80" data-grad="grad-dawn" viewBox="0 0 256 256"></svg>
             </div>
@@ -538,77 +600,77 @@
               <div class="portal portal--shot" style="--ang: -75deg;" data-ang="-75" data-shot-src="assets/screenshots/ios/02_today_dawn.webp" data-shot-title="Today Sanctuary · Dawn">
                 <div class="portal__label">Dawn Theme</div>
                 <div class="portal__frame portal__frame--shot">
-                  <img class="portal__shot-img" src="assets/screenshots/ios/02_today_dawn.webp" alt="HealMent iOS Today Sanctuary in Dawn Theme" width="600" height="1304" loading="lazy" decoding="async" />
+                  <img class="portal__shot-img" src="assets/screenshots/ios/02_today_dawn.webp" srcset="assets/screenshots/ios/02_today_dawn-450.webp 450w, assets/screenshots/ios/02_today_dawn.webp 600w" sizes="214px" alt="HealMent iOS Today Sanctuary in Dawn Theme" width="600" height="1304" loading="lazy" decoding="async" />
                 </div>
               </div>
 
               <div class="portal portal--shot" style="--ang: -60deg;" data-ang="-60" data-shot-src="assets/screenshots/ios/10_sos_calm_rescue.webp" data-shot-title="SOS Calm Rescue">
                 <div class="portal__label">SOS Calm</div>
                 <div class="portal__frame portal__frame--shot">
-                  <img class="portal__shot-img" src="assets/screenshots/ios/10_sos_calm_rescue.webp" alt="HealMent iOS SOS Calm Rescue" width="600" height="1304" loading="lazy" decoding="async" />
+                  <img class="portal__shot-img" src="assets/screenshots/ios/10_sos_calm_rescue.webp" srcset="assets/screenshots/ios/10_sos_calm_rescue-450.webp 450w, assets/screenshots/ios/10_sos_calm_rescue.webp 600w" sizes="214px" alt="HealMent iOS SOS Calm Rescue" width="600" height="1304" loading="lazy" decoding="async" />
                 </div>
               </div>
 
               <div class="portal portal--shot" style="--ang: -45deg;" data-ang="-45" data-shot-src="assets/screenshots/ios/11_wellness_quiz.webp" data-shot-title="Wellness Check-In">
                 <div class="portal__label">Wellness Quiz</div>
                 <div class="portal__frame portal__frame--shot">
-                  <img class="portal__shot-img" src="assets/screenshots/ios/11_wellness_quiz.webp" alt="HealMent iOS Wellness Check-In Quiz" width="600" height="1304" loading="lazy" decoding="async" />
+                  <img class="portal__shot-img" src="assets/screenshots/ios/11_wellness_quiz.webp" srcset="assets/screenshots/ios/11_wellness_quiz-450.webp 450w, assets/screenshots/ios/11_wellness_quiz.webp 600w" sizes="214px" alt="HealMent iOS Wellness Check-In Quiz" width="600" height="1304" loading="lazy" decoding="async" />
                 </div>
               </div>
 
               <div class="portal portal--shot" style="--ang: -30deg;" data-ang="-30" data-shot-src="assets/screenshots/ios/04_breathe_stillness.webp" data-shot-title="Breathe with Stillness">
                 <div class="portal__label">Breathe</div>
                 <div class="portal__frame portal__frame--shot">
-                  <img class="portal__shot-img" src="assets/screenshots/ios/04_breathe_stillness.webp" alt="HealMent iOS Breathe with Stillness" width="600" height="1304" loading="lazy" decoding="async" />
+                  <img class="portal__shot-img" src="assets/screenshots/ios/04_breathe_stillness.webp" srcset="assets/screenshots/ios/04_breathe_stillness-450.webp 450w, assets/screenshots/ios/04_breathe_stillness.webp 600w" sizes="214px" alt="HealMent iOS Breathe with Stillness" width="600" height="1304" loading="lazy" decoding="async" />
                 </div>
               </div>
 
               <div class="portal portal--shot" style="--ang: -15deg;" data-ang="-15" data-shot-src="assets/screenshots/ios/09_journal_prompts.webp" data-shot-title="200+ Guided Prompts">
                 <div class="portal__label">Guided Prompts</div>
                 <div class="portal__frame portal__frame--shot">
-                  <img class="portal__shot-img" src="assets/screenshots/ios/09_journal_prompts.webp" alt="HealMent iOS 200+ Guided Journal Prompts" width="600" height="1304" loading="lazy" decoding="async" />
+                  <img class="portal__shot-img" src="assets/screenshots/ios/09_journal_prompts.webp" srcset="assets/screenshots/ios/09_journal_prompts-450.webp 450w, assets/screenshots/ios/09_journal_prompts.webp 600w" sizes="214px" alt="HealMent iOS 200+ Guided Journal Prompts" width="600" height="1304" loading="lazy" decoding="async" />
                 </div>
               </div>
 
               <div class="portal portal--shot is-center is-focused" style="--ang: 0deg;" data-ang="0" data-shot-src="assets/screenshots/ios/01_today_midnight.webp" data-shot-title="Today Sanctuary · Midnight">
                 <div class="portal__label">Today</div>
                 <div class="portal__frame portal__frame--shot">
-                  <img class="portal__shot-img" src="assets/screenshots/ios/01_today_midnight.webp" alt="HealMent iOS Today Sanctuary" width="600" height="1304" loading="lazy" decoding="async" />
+                  <img class="portal__shot-img" src="assets/screenshots/ios/01_today_midnight.webp" srcset="assets/screenshots/ios/01_today_midnight-450.webp 450w, assets/screenshots/ios/01_today_midnight.webp 600w" sizes="214px" alt="HealMent iOS Today Sanctuary" width="600" height="1304" loading="lazy" decoding="async" />
                 </div>
               </div>
 
               <div class="portal portal--shot" style="--ang: 15deg;" data-ang="15" data-shot-src="assets/screenshots/ios/05_release_worry.webp" data-shot-title="Thought Release">
                 <div class="portal__label">Thought Release</div>
                 <div class="portal__frame portal__frame--shot">
-                  <img class="portal__shot-img" src="assets/screenshots/ios/05_release_worry.webp" alt="HealMent iOS Thought Release" width="600" height="1304" loading="lazy" decoding="async" />
+                  <img class="portal__shot-img" src="assets/screenshots/ios/05_release_worry.webp" srcset="assets/screenshots/ios/05_release_worry-450.webp 450w, assets/screenshots/ios/05_release_worry.webp 600w" sizes="214px" alt="HealMent iOS Thought Release" width="600" height="1304" loading="lazy" decoding="async" />
                 </div>
               </div>
 
               <div class="portal portal--shot" style="--ang: 30deg;" data-ang="30" data-shot-src="assets/screenshots/ios/07_sounds_soundscapes.webp" data-shot-title="Spatial Soundscapes">
                 <div class="portal__label">Soundscapes</div>
                 <div class="portal__frame portal__frame--shot">
-                  <img class="portal__shot-img" src="assets/screenshots/ios/07_sounds_soundscapes.webp" alt="HealMent iOS Spatial Soundscapes" width="600" height="1304" loading="lazy" decoding="async" />
+                  <img class="portal__shot-img" src="assets/screenshots/ios/07_sounds_soundscapes.webp" srcset="assets/screenshots/ios/07_sounds_soundscapes-450.webp 450w, assets/screenshots/ios/07_sounds_soundscapes.webp 600w" sizes="214px" alt="HealMent iOS Spatial Soundscapes" width="600" height="1304" loading="lazy" decoding="async" />
                 </div>
               </div>
 
               <div class="portal portal--shot" style="--ang: 45deg;" data-ang="45" data-shot-src="assets/screenshots/ios/06_nourish_gut_brain.webp" data-shot-title="Nourish &amp; Gut-Brain">
                 <div class="portal__label">Nourish</div>
                 <div class="portal__frame portal__frame--shot">
-                  <img class="portal__shot-img" src="assets/screenshots/ios/06_nourish_gut_brain.webp" alt="HealMent iOS Nourish Gut-Brain Tracker" width="600" height="1304" loading="lazy" decoding="async" />
+                  <img class="portal__shot-img" src="assets/screenshots/ios/06_nourish_gut_brain.webp" srcset="assets/screenshots/ios/06_nourish_gut_brain-450.webp 450w, assets/screenshots/ios/06_nourish_gut_brain.webp 600w" sizes="214px" alt="HealMent iOS Nourish Gut-Brain Tracker" width="600" height="1304" loading="lazy" decoding="async" />
                 </div>
               </div>
 
               <div class="portal portal--shot" style="--ang: 60deg;" data-ang="60" data-shot-src="assets/screenshots/ios/03_insights_dashboard.webp" data-shot-title="Insights Dashboard">
                 <div class="portal__label">Insights</div>
                 <div class="portal__frame portal__frame--shot">
-                  <img class="portal__shot-img" src="assets/screenshots/ios/03_insights_dashboard.webp" alt="HealMent iOS Insights Dashboard" width="600" height="1304" loading="lazy" decoding="async" />
+                  <img class="portal__shot-img" src="assets/screenshots/ios/03_insights_dashboard.webp" srcset="assets/screenshots/ios/03_insights_dashboard-450.webp 450w, assets/screenshots/ios/03_insights_dashboard.webp 600w" sizes="214px" alt="HealMent iOS Insights Dashboard" width="600" height="1304" loading="lazy" decoding="async" />
                 </div>
               </div>
 
               <div class="portal portal--shot" style="--ang: 75deg;" data-ang="75" data-shot-src="assets/screenshots/ios/08_journal_write.webp" data-shot-title="Mindful Journal">
                 <div class="portal__label">Journal</div>
                 <div class="portal__frame portal__frame--shot">
-                  <img class="portal__shot-img" src="assets/screenshots/ios/08_journal_write.webp" alt="HealMent iOS Mindful Journal" width="600" height="1304" loading="lazy" decoding="async" />
+                  <img class="portal__shot-img" src="assets/screenshots/ios/08_journal_write.webp" srcset="assets/screenshots/ios/08_journal_write-450.webp 450w, assets/screenshots/ios/08_journal_write.webp 600w" sizes="214px" alt="HealMent iOS Mindful Journal" width="600" height="1304" loading="lazy" decoding="async" />
                 </div>
               </div>
 
@@ -811,17 +873,17 @@
     <!-- =====================================================
          GRAND FINALE HORIZON CTA
     ====================================================== -->
+  </main>
+
+  <!-- Finale: one scenic valley spans the full page width behind the download call and the footer -->
+  <div class="finale">
+    <div class="finale-scenic" aria-hidden="true"></div>
     <section class="section cta-section" id="download">
       <div class="container">
         <div class="cta-horizon-card reveal-up">
-          <!-- Atmospheric Hills & Mountains Backdrop -->
-          <div class="cta-scenic-bg" aria-hidden="true"></div>
-
           <!-- Composed Rising Horizon SVG Scene (Clean, Non-Colliding Layout) -->
           <div class="cta-diorama" aria-hidden="true">
-            <svg class="art-svg cta-hills" data-art="93" data-grad="grad-theme" viewBox="0 0 256 256"></svg>
             <svg class="art-svg cta-balloon" data-art="97" data-grad="grad-iridescent" viewBox="0 0 256 256"></svg>
-            <svg class="art-svg cta-birds" data-art="29" data-grad="grad-theme" viewBox="0 0 256 256"></svg>
             <svg class="art-svg cta-stars" data-art="21" data-grad="grad-gold" viewBox="0 0 256 256"></svg>
           </div>
 
@@ -832,8 +894,7 @@
             <span class="section-kicker">Begin Today · Free to Start</span>
             <h2 class="cta-title">Begin your <em>quiet chapter.</em></h2>
             <p class="cta-lead">
-              Download <strong>HealMent</strong> on iOS and Android, or receive a gentle weekly mindfulness note in your inbox.
-            </p>
+              Download <strong>HealMent</strong> on iOS and Android.</p>
 
             <div class="store-buttons">
               <a href="https://apps.apple.com/us/app/healment/id1658941963?platform=iphone" target="_blank" rel="noopener noreferrer" class="store-btn" id="iosBtn">
@@ -851,18 +912,10 @@
                 </div>
               </a>
             </div>
-
-            <form class="calm-newsletter" id="calmForm">
-              <input type="email" id="calmEmail" placeholder="Enter your email for a calm Sunday note..." required aria-label="Email address" />
-              <button type="submit" class="btn btn-primary">Send Note</button>
-            </form>
-            <p class="form-feedback" id="formFeedback" aria-live="polite"></p>
           </div>
         </div>
       </div>
     </section>
-
-  </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
@@ -894,13 +947,14 @@
       </p>
     </div>
   </footer>
+  </div>
 
   <!-- Fullscreen iOS Screenshot Lightbox -->
   <div class="shot-lightbox" id="shotLightbox" role="dialog" aria-modal="true" aria-label="iOS App Screenshot Preview">
     <button type="button" class="shot-lightbox__close" id="shotLightboxClose" aria-label="Close preview">✕</button>
     <div class="shot-lightbox__inner">
       <div class="shot-lightbox__phone">
-        <img id="shotLightboxImg" src="" alt="" />
+        <img id="shotLightboxImg" alt="" decoding="async" />
       </div>
       <p class="shot-lightbox__caption" id="shotLightboxCaption"></p>
       <div class="shot-lightbox__nav">
@@ -911,19 +965,18 @@
   </div>
 
   <!-- Curated SVG Vector Library -->
-  <script src="assets/svg-library.js"></script>
-  <!-- GSAP 3 + ScrollTrigger + Draggable -->
-  <script src="assets/vendor/gsap.min.js"></script>
-  <script src="assets/vendor/ScrollTrigger.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Draggable.min.js"></script>
-  <script src="assets/vendor/SplitText.min.js"></script>
-  <script src="assets/vendor/ScrambleTextPlugin.min.js"></script>
-  <script src="assets/vendor/CustomEase.min.js"></script>
+  <script src="assets/svg-library.js" defer></script>
+  <!-- GSAP 3 + ScrollTrigger (Draggable is loaded on demand when the gallery nears the screen) -->
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/vendor/SplitText.min.js" defer></script>
+  <script src="assets/vendor/ScrambleTextPlugin.min.js" defer></script>
+  <script src="assets/vendor/CustomEase.min.js" defer></script>
   <!-- Lenis inertial smooth scrolling, driven by the GSAP ticker -->
-  <script src="assets/vendor/lenis.min.js"></script>
+  <script src="assets/vendor/lenis.min.js" defer></script>
   <!-- Motion & Interactive Experience -->
-  <script src="app.js"></script>
-  <!-- Cinematic motion layer: preloader, split-text, scroll choreography, cursor, physics -->
-  <script src="motion.js"></script>
+  <script src="app.js" defer></script>
+  <!-- Cinematic motion layer: split-text and scroll choreography -->
+  <script src="motion.js" defer></script>
 </body>
 </html>

@@ -1,52 +1,25 @@
-# How to Update Mobile App Screenshots
+# How to update the app screenshots
 
-This website is configured so you can easily replace the placeholder screenshots with your brand-new high-resolution mobile screenshots whenever you are ready.
+The home page gallery shows the real iOS screens stored in `assets/screenshots/ios/`.
 
----
+## Files
 
-## 📁 Where the Screenshots Live
+| File | Used for |
+| :--- | :--- |
+| `01_today_midnight.webp` ... `12_settings_themes.webp` | Full size (600 px wide). Used by the gallery and the full-screen viewer |
+| `01_today_midnight-450.webp` ... `11_wellness_quiz-450.webp` | Smaller copy (450 px wide) that phones and tablets with standard screens download instead |
 
-All screenshots are stored in `assets/images/`.
+The list shown in the full-screen viewer is `ALL_IOS_SHOTS` in `app.js`. The gallery tiles are in the
+`arcRing` block of `index.html`.
 
-| File Name | Placement on Website | Current Dimensions | Description |
-| :--- | :--- | :--- | :--- |
-| `screen-hero.png` (and `.webp`) | **Hero Section** (Top of page) | 795 × 1598 px | Home / Dashboard interface inside iPhone mockup |
-| `screen-journal.png` (and `.webp`) | **Section 1: Journal your thoughts** | 500 × 991 px | Journal entry / Free writing interface |
-| `screen-prompts.png` (and `.webp`) | **Section 2: Guided Prompts** | 500 × 1014 px | Guided Prompts list & custom prompts |
-| `screen-insights.png` (and `.webp`) | **Section 3: Introspect into patterns** | 500 × 1027 px | Mood charts, analytics & data visualization |
-| `screen-summary.png` (and `.webp`) | **Final CTA Banner & App Tour** | 736 × 1503 px | App settings, themes, & bookmarks |
+## Replacing a screenshot
 
----
+1. Export the new screen as WebP, 600 px wide, and save it over the file with the same name.
+2. Make the 450 px wide copy with the same name plus `-450` (for example `04_breathe_stillness-450.webp`).
+3. Keep the same height-to-width ratio as the existing files so the phone frame in the gallery still fits.
 
-## 🚀 How to Replace with New Screenshots
+## Adding a new screenshot
 
-### Option A (Simplest — 1 Step):
-1. Rename your new screenshots to match the names above:
-   - `screen-hero.png`
-   - `screen-journal.png`
-   - `screen-prompts.png`
-   - `screen-insights.png`
-   - `screen-summary.png`
-2. Drop them directly into `assets/images/`, replacing the existing files.
-
-### Option B (If you want automatic WebP generation):
-Run this single terminal command to regenerate ultra-fast `.webp` versions:
-```bash
-python3 -c "
-from PIL import Image
-import glob, os
-
-for png in glob.glob('assets/images/screen-*.png'):
-    webp_path = os.path.splitext(png)[0] + '.webp'
-    im = Image.open(png)
-    im.save(webp_path, 'WEBP', quality=92)
-    print(f'Optimized {png} -> {webp_path}')
-"
-```
-
----
-
-## 💡 Screenshot Tips for Best Visual Results
-- **Format:** Transparent PNG or framed mockup (either raw iPhone screenshots or screenshots inside device frames work seamlessly).
-- **Aspect Ratio:** Standard iPhone aspect ratio (19.5:9 or ~9:19.5).
-- **Resolution:** Widths between 500px and 800px give sharp results on Retina displays without inflating page weight.
+1. Add both files (600 px and 450 px).
+2. Add a `portal` block in `index.html` (copy an existing one and change the angle, title and file name).
+3. Add the 600 px file to `ALL_IOS_SHOTS` in `app.js`.

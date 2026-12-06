@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="midnight">
 <head>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KXBGJLKK"></script>
 <script>
@@ -13,24 +13,33 @@
   <meta name="description" content="Get in touch with HealMent. Chat with the digital twin of its creator, or leave a review on the App Store or Google Play.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://healment.cend.in/contact.html">
-  <meta name="theme-color" content="#fbfaff">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="HealMent">
   <meta property="og:url" content="https://healment.cend.in/contact.html">
   <meta property="og:title" content="Contact HealMent | Get Help or Share an Idea">
   <meta property="og:description" content="Get in touch with HealMent. Chat with the digital twin of its creator, or leave a review on the App Store or Google Play.">
-  <meta property="og:image" content="https://healment.cend.in/assets/images/og-image.png">
+  <meta property="og:image" content="https://healment.cend.in/assets/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="HealMent: breathwork, mood check-ins and journaling in a calm night-sky app">
+<meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Contact HealMent | Get Help or Share an Idea">
+<meta name="twitter:description" content="Get in touch with HealMent. Chat with the digital twin of its creator, or leave a review on the App Store or Google Play.">
+<meta name="twitter:image" content="https://healment.cend.in/assets/images/og-image.jpg">
+<meta name="twitter:image:alt" content="HealMent: breathwork, mood check-ins and journaling in a calm night-sky app">
   <link rel="icon" type="image/svg+xml" href="assets/images/logo-healment.svg">
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <meta name="theme-color" content="#0b0e1c">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/plus-jakarta-sans-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/instrument-serif-latin.woff2" crossorigin>
   <script>
-    try {
-      var t = localStorage.getItem('healment_theme');
-      if (!t) t = 'light';
-      document.documentElement.setAttribute('data-theme', t);
-    } catch (e) {}
+    // Apply the visitor's saved colour mood before first paint (same choice as the home page)
+    try { var t = localStorage.getItem('healment_atmosphere'); if (/^(dawn|forest|dusk|midnight)$/.test(t)) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
   </script>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="pages.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -47,85 +56,114 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="wrap nav">
-      <a href="index.html" class="brand" aria-label="HealMent home">
-        <img src="assets/images/logo-healment.svg" alt="" width="36" height="36">
-        <span>HealMent</span>
+  <svg class="svg-defs-vault" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="grad-theme" gradientUnits="userSpaceOnUse" x1="82.5" y1="73" x2="160.8" y2="151.4">
+        <stop id="gt-stop-1" offset="0%" stop-color="#5EEAD4" />
+        <stop id="gt-stop-2" offset="50%" stop-color="#A78BFA" />
+        <stop id="gt-stop-3" offset="100%" stop-color="#F472B6" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <div class="aurora-canvas" aria-hidden="true">
+    <div class="aurora-orb aurora-orb-1"></div>
+    <div class="aurora-orb aurora-orb-2"></div>
+    <div class="aurora-orb aurora-orb-3"></div>
+    <div class="grain-overlay"></div>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <nav class="nav-shell">
+      <a href="index.html" class="brand-link" aria-label="HealMent Home">
+        <span class="brand-mark">
+          <svg class="art-svg" viewBox="82.51 73.11 78.30 78.30" aria-hidden="true"><path class="svg-stroke" stroke="url(#grad-theme)" d="M143.7,104.65H140l2.6-2.6a7.63,7.63,0,0,0,0-10.76h0a7.63,7.63,0,0,0-10.76,0l-2.6,2.6V90.21a7.61,7.61,0,1,0-15.22,0v3.68l-2.6-2.6a7.63,7.63,0,0,0-10.76,0h0a7.63,7.63,0,0,0,0,10.76l2.6,2.6H99.59A7.63,7.63,0,0,0,92,112.26h0a7.63,7.63,0,0,0,7.61,7.61h3.68l-2.6,2.6a7.63,7.63,0,0,0,0,10.76h0a7.63,7.63,0,0,0,10.76,0l2.6-2.6v3.68a7.61,7.61,0,0,0,15.22,0v-3.68l2.6,2.6a7.63,7.63,0,0,0,10.76,0h0a7.63,7.63,0,0,0,0-10.76l-2.6-2.6h3.68a7.63,7.63,0,0,0,7.61-7.61h0A7.63,7.63,0,0,0,143.7,104.65Z"/><circle class="svg-stroke" stroke="url(#grad-theme)" cx="121.65" cy="112.26" r="7.67"/></svg>
+        </span>
+        <span class="brand-name">Heal<em>Ment</em></span>
       </a>
-      <nav aria-label="Main">
-        <ul class="nav-links" id="navLinks">
-          <li><a href="index.html#journaling">Journaling</a></li>
-          <li><a href="index.html#prompts">Prompts</a></li>
-          <li><a href="index.html#insights">Insights</a></li>
-          <li><a href="index.html#features">Features</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-      </nav>
+
+      <ul class="nav-links">
+        <li><a href="index.html#breathe">Breathe</a></li>
+        <li><a href="index.html#landscapes">Landscapes</a></li>
+        <li><a href="index.html#inside">Inside the App</a></li>
+        <li><a href="index.html#nutrition">Nutrition</a></li>
+        <li><a href="index.html#stories">Stories</a></li>
+      </ul>
+
       <div class="nav-actions">
-        <a class="btn btn-primary btn-small" href="index.html#download">Get the app</a>
-        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
+        <div class="atmosphere-switcher" role="group" aria-label="Switch color atmosphere">
+          <button class="atmo-btn" data-set-theme="dawn" title="Dawn Calm" aria-label="Dawn Calm atmosphere"><span class="atmo-swatch swatch-dawn"></span></button>
+          <button class="atmo-btn" data-set-theme="forest" title="Forest Stillness" aria-label="Forest Stillness atmosphere"><span class="atmo-swatch swatch-forest"></span></button>
+          <button class="atmo-btn" data-set-theme="dusk" title="Golden Dusk" aria-label="Golden Dusk atmosphere"><span class="atmo-swatch swatch-dusk"></span></button>
+          <button class="atmo-btn active" data-set-theme="midnight" title="Midnight Sanctuary" aria-label="Midnight Sanctuary atmosphere"><span class="atmo-swatch swatch-midnight"></span></button>
+        </div>
+        <a href="index.html#download" class="btn btn-primary btn-sm">Get the App</a>
       </div>
-    </div>
+    </nav>
   </header>
 
   <main id="main" class="page">
-    <div class="wrap">
+    <div class="container">
       <div class="page-head">
-        <h1>Say hello</h1>
+        <h1>Say <em>hello</em></h1>
         <p>Questions, ideas or feedback? Here is how to reach us.</p>
       </div>
       <div class="contact-grid">
         <div class="contact-card">
-          <h2 style="font-size:1.375rem">Talk to the digital twin</h2>
+          <h2>Talk to the digital twin</h2>
           <p>Ask questions about HealMent, share an idea or get help any time of day.</p>
           <a class="btn btn-primary" href="https://ai.nandiraju.com/" target="_blank" rel="noopener">Start a chat</a>
         </div>
         <div class="contact-card">
-          <h2 style="font-size:1.375rem">Meet the maker</h2>
+          <h2>Meet the maker</h2>
           <p>HealMent is designed and developed by Srikanth Nandiraju.</p>
-          <a class="btn btn-ghost" href="https://srikanth.nandiraju.com/" target="_blank" rel="noopener">Visit the website</a>
+          <a class="btn btn-glass" href="https://srikanth.nandiraju.com/" target="_blank" rel="noopener">Visit the website</a>
         </div>
         <div class="contact-card">
-          <h2 style="font-size:1.375rem">iPhone help and reviews</h2>
+          <h2>iPhone help and reviews</h2>
           <p>Leave a review or find support on the App Store page.</p>
-          <a class="btn btn-ghost" href="https://apps.apple.com/us/app/healment/id1658941963?platform=iphone" target="_blank" rel="noopener">Open the App Store</a>
+          <a class="btn btn-glass" href="https://apps.apple.com/us/app/healment/id1658941963?platform=iphone" target="_blank" rel="noopener">Open the App Store</a>
         </div>
         <div class="contact-card">
-          <h2 style="font-size:1.375rem">Android help and reviews</h2>
+          <h2>Android help and reviews</h2>
           <p>Leave a review or find support on the Google Play page.</p>
-          <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=srikanth.mobileapps.healment" target="_blank" rel="noopener">Open Google Play</a>
+          <a class="btn btn-glass" href="https://play.google.com/store/apps/details?id=srikanth.mobileapps.healment" target="_blank" rel="noopener">Open Google Play</a>
         </div>
       </div>
     </div>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <img class="footer-logo" src="assets/images/logo-healment.svg" alt="HealMent logo" width="56" height="56" loading="lazy" decoding="async">
-      <p class="footer-copy">© 2026 HealMent. All rights reserved.</p>
-      <nav class="footer-nav" aria-label="Footer">
-        <a href="index.html#features">Features</a>
-        <a href="index.html#prompts">Prompts</a>
-        <a href="index.html#insights">Insights</a>
-        <a href="privacy_policy.html">Privacy Policy</a>
-        <a href="terms_of_service.html">Terms of Service</a>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark small">
+          <svg class="art-svg" viewBox="82.51 73.11 78.30 78.30" aria-hidden="true"><path class="svg-stroke" stroke="url(#grad-theme)" d="M143.7,104.65H140l2.6-2.6a7.63,7.63,0,0,0,0-10.76h0a7.63,7.63,0,0,0-10.76,0l-2.6,2.6V90.21a7.61,7.61,0,1,0-15.22,0v3.68l-2.6-2.6a7.63,7.63,0,0,0-10.76,0h0a7.63,7.63,0,0,0,0,10.76l2.6,2.6H99.59A7.63,7.63,0,0,0,92,112.26h0a7.63,7.63,0,0,0,7.61,7.61h3.68l-2.6,2.6a7.63,7.63,0,0,0,0,10.76h0a7.63,7.63,0,0,0,10.76,0l2.6-2.6v3.68a7.61,7.61,0,0,0,15.22,0v-3.68l2.6,2.6a7.63,7.63,0,0,0,10.76,0h0a7.63,7.63,0,0,0,0-10.76l-2.6-2.6h3.68a7.63,7.63,0,0,0,7.61-7.61h0A7.63,7.63,0,0,0,143.7,104.65Z"/><circle class="svg-stroke" stroke="url(#grad-theme)" cx="121.65" cy="112.26" r="7.67"/></svg>
+        </span>
+        <div>
+          <strong>HealMent</strong>
+          <p>Crafted with calm, empathy, and living line art.</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html#breathe">Breathe</a>
+        <a href="index.html#landscapes">Landscapes</a>
+        <a href="index.html#inside">Inside the App</a>
+        <a href="privacy_policy.html">Privacy</a>
+        <a href="terms_of_service.html">Terms</a>
         <a href="contact.html">Contact</a>
-        <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch between dark and light colours">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-        </button>
-      </nav>
-      <p class="footer-credit">
+      </div>
+      <p class="footer-copy">© 2026 HealMent. Take a breath today.</p>
+    </div>
+    <div class="container footer-author">
+      <p>
         HealMent app &amp; website designed and developed by
-        <a href="https://srikanth.nandiraju.com/" target="_blank" rel="noopener">Srikanth Nandiraju</a>
-        · <a href="https://ai.nandiraju.com/" target="_blank" rel="noopener">Talk to the digital twin of Srikanth Nandiraju</a>
+        <a href="https://srikanth.nandiraju.com/" rel="author noopener" target="_blank">Srikanth Nandiraju</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://ai.nandiraju.com/" rel="noopener" target="_blank">Talk to the digital twin of Srikanth Nandiraju</a>
       </p>
     </div>
   </footer>
 
-  <script src="js/main.js" defer></script>
+  <script src="pages.js" defer></script>
 </body>
 </html>

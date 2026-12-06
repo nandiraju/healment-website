@@ -3,16 +3,13 @@
    GSAP 3.13 (ScrollTrigger, SplitText, ScrambleText, CustomEase) + Lenis
 
    1.  Smooth inertial scroll (Lenis on the GSAP ticker) + anchor routing
-   2.  Opening breath preloader -> split-curtain exit
-   3.  Hero intro: 3D split-character title, phone fly-in, line-art bloom
+   2.  Hero entrance runs in CSS (instant first paint); line-art draws in here
    4.  Hero depth: mouse parallax shells + scroll fly-through
    5.  Phone 3D tilt
    6.  Navigation: hide-on-scroll, progress filament, sliding section indicator
-   7.  Custom cursor with contextual labels + magnetic buttons
    8.  Editorial text: masked line reveals, gradient-safe word splits, scrambled kickers
    9.  Breathing sanctuary: clip-path unveil + breath-synced particle field
    10. Bento worlds: 3D card entrances + hover tilt
-   11. App explorer: pinned scroll-driven chapters with progress
    12. Emotional atlas: scroll-velocity marquee
    Performance: ambient loops pause off screen; no scrubbed effects on
    backdrop-filter surfaces; no per-mousemove paint effects.
@@ -24,6 +21,11 @@
 
   if (!window.gsap) return;
 
+  // Wait for the first frame to paint, then set everything up: visitors see the page
+  // before any of this runs. (app.js is queued first, so it always runs first.)
+  requestAnimationFrame(function () { setTimeout(main, 0); });
+
+  function main() {
   const MHA = (window.MHA = window.MHA || {});
   MHA.motionReady = true;
 
@@ -36,7 +38,6 @@
   const reduceMotion = !html.classList.contains('motion-ok');
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const SHAPES = 'path, line, circle, ellipse, rect, polyline, polygon';
-  const preloader = document.getElementById('preloader');
 
   if (window.CustomEase) {
     CustomEase.create('breath', 'M0,0 C0.45,0 0.2,1 1,1');
@@ -112,24 +113,12 @@
     resizeTimer = setTimeout(() => paintedSets.forEach((s) => paintGradient(s.root, s.pieces, false)), 180);
   });
 
-  function fontsReady(maxWait) {
-    const ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-    return Promise.race([ready, new Promise((r) => setTimeout(r, maxWait))]);
-  }
-
   // ---------------------------------------------------------------------------
   // REDUCED MOTION: show everything in its final state and stop here
   // ---------------------------------------------------------------------------
   if (reduceMotion) {
-    if (preloader) preloader.remove();
-    html.classList.remove('is-loading');
     if (MHA.heroShapes) gsap.set(MHA.heroShapes, { strokeDashoffset: 0 });
     return;
-  }
-
-  if ('scrollRestoration' in history && !location.hash) {
-    history.scrollRestoration = 'manual';
-    window.scrollTo(0, 0);
   }
 
   // ---------------------------------------------------------------------------
@@ -146,7 +135,6 @@
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((time) => lenis.raf(time * 1000));
     gsap.ticker.lagSmoothing(0);
-    lenis.stop();
   }
 
   function smoothScrollTo(target, opts) {
@@ -193,35 +181,12 @@
   const heroShapes = prepDraw(document.querySelectorAll('.draw-hero'));
 
   // ---------------------------------------------------------------------------
-  // BOOT (after fonts so split measurements are exact)
-  // ---------------------------------------------------------------------------
-  fontsReady(2200).then(() => {
-    // The pinned explorer is created first so every trigger below it is measured
-    // with its pin-spacer already in place.
-    buildExplorer();
-    const heroIntro = buildHeroIntro();
-    buildHeroDepth();
-    buildPhoneTilt();
-    buildNav();
-    buildCursor();
-    buildMagnetic();
-    buildEditorialText();
-    buildBreathing();
-    buildBento();
-    buildMarquee();
-    buildStoriesAndMetrics();
-    buildFinale();
-
-    runPreloader(heroIntro);
-  });
-
-  // ---------------------------------------------------------------------------
-  // 2. OPENING BREATH PRELOADER
+  // BOOT: runs right after the first paint. One failing step never blocks the rest.
   // ---------------------------------------------------------------------------
   // app.js runs dozens of infinite ambient tweens; off screen they still cost a
   // style/paint pass every frame, so park them until their section is visible.
   function pauseAmbientOffscreen() {
-    ['.hero-section', '.breathing-section', '.landscapes-section', '.app-explorer-section', '.stories-section', '.cta-section']
+    ['.hero-section', '.breathing-section', '.landscapes-section', '.stories-section', '.cta-section']
       .forEach((sel) => {
         const section = document.querySelector(sel);
         if (!section) return;
@@ -238,137 +203,45 @@
       });
   }
 
-  function finishLoading() {
-    if (preloader && preloader.parentNode) preloader.remove();
-    html.classList.remove('is-loading');
-    if (lenis) lenis.start();
+  [
+    buildHeroIntro, buildHeroDepth, buildNav, buildBirds, buildEditorialText,
+    buildBreathing, buildBento, buildMarquee, buildStoriesAndMetrics, buildFinale
+  ].forEach((step) => {
+    try {
+      step();
+    } catch (err) {
+      console.error('[motion] ' + step.name + ' failed', err);
+    }
+  });
+
+  try {
     if (ScrollTrigger.sort) ScrollTrigger.sort();
     ScrollTrigger.refresh();
     pauseAmbientOffscreen();
-    // Scrollbar may have appeared: re-slice gradient text once layout settles.
-    requestAnimationFrame(() => paintedSets.forEach((s) => paintGradient(s.root, s.pieces, false)));
+  } catch (err) {
+    console.error('[motion] finish failed', err);
   }
+  html.classList.add('motion-ready');
 
-  function runPreloader(heroIntro) {
-    if (!preloader) {
-      finishLoading();
-      heroIntro.play();
-      return;
-    }
-    preloader.style.animation = 'none';
-
-    const lotus = preloader.querySelector('.pl-lotus');
-    const lotusShapes = lotus ? prepDraw(lotus) : [];
-    const countEl = document.getElementById('plCount');
-    const counter = { v: 0 };
-
-    const tl = gsap.timeline({ defaults: { ease: 'breath' } });
-    tl.to('.pl-center', { opacity: 1, duration: 0.4, ease: 'power1.out' }, 0)
-      .from('.pl-ring', { scale: 0.4, opacity: 0, duration: 1.4, stagger: 0.18, ease: 'expo.out' }, 0)
-      .fromTo('.pl-lotus-wrap', { scale: 0.78, rotation: -12 }, { scale: 1.08, rotation: 0, duration: 1.3 }, 0)
-      .to(lotusShapes, { strokeDashoffset: 0, duration: 1.5, stagger: 0.035, ease: 'power2.inOut' }, 0)
-      .from('#plWord', { opacity: 0, y: 14, filter: 'blur(6px)', duration: 0.8, ease: 'power2.out' }, 0.1)
-      .from('.pl-meter, .pl-count', { opacity: 0, duration: 0.6 }, 0.2)
-      .to(counter, {
-        v: 100,
-        duration: 2.1,
-        ease: 'power2.inOut',
-        onUpdate: () => {
-          if (countEl) countEl.textContent = String(Math.round(counter.v)).padStart(3, '0');
-        }
-      }, 0)
-      .to('#plMeter', { scaleX: 1, duration: 2.1, ease: 'power2.inOut' }, 0)
-      .to('.pl-lotus-wrap', { scale: 0.94, duration: 0.9 }, 1.3)
-      .to('.pl-ring-2', { rotation: 90, duration: 2.2, ease: 'none' }, 0);
-
-    if (hasScramble) {
-      tl.to('#plWord', { duration: 0.8, scrambleText: { text: 'breathe out', chars: 'lowerCase', speed: 0.6 } }, 1.25);
-    }
-
-    tl.addLabel('exit', 2.2)
-      .to('.pl-center', { opacity: 0, scale: 1.18, filter: 'blur(10px)', duration: 0.6, ease: 'power2.in' }, 'exit')
-      .to('.pl-panel-top', { yPercent: -101, duration: 1.15, ease: 'expo.inOut' }, 'exit+=0.25')
-      .to('.pl-panel-bottom', { yPercent: 101, duration: 1.15, ease: 'expo.inOut' }, 'exit+=0.25')
-      .add(() => heroIntro.play(), 'exit+=0.55')
-      .add(finishLoading);
-
-    // Impatient? Click to fast-forward the breath.
-    preloader.addEventListener('click', () => tl.timeScale(4), { once: true });
-  }
+  // Layout can shift once fonts and images settle: keep trigger positions honest.
+  let refreshTimer = null;
+  const refreshLater = () => {
+    clearTimeout(refreshTimer);
+    refreshTimer = setTimeout(() => {
+      ScrollTrigger.refresh();
+      paintedSets.forEach((set) => paintGradient(set.root, set.pieces, false));
+    }, 120);
+  };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(refreshLater);
+  if (document.readyState !== 'complete') window.addEventListener('load', refreshLater, { once: true });
 
   // ---------------------------------------------------------------------------
   // 3. HERO INTRO
   // ---------------------------------------------------------------------------
+  // Title, copy, buttons and the phone enter through CSS (motion.css), so the real
+  // content is visible on first paint. Only the decorative line-art draws in here.
   function buildHeroIntro() {
-    const tl = gsap.timeline({ paused: true, defaults: { ease: 'expo.out' } });
-
-    const title = document.querySelector('.hero-title');
-    let chars = [];
-    if (title && hasSplit) {
-      const split = SplitText.create(title, { type: 'words,chars', wordsClass: 'st-word', charsClass: 'st-char' });
-      chars = split.chars;
-      paintGradient(title, chars, true);
-    }
-
-    let subLines = [];
-    const subtitle = document.querySelector('.hero-subtitle');
-    if (subtitle && hasSplit) {
-      subLines = SplitText.create(subtitle, { type: 'lines', linesClass: 'st-line', mask: 'lines' }).lines;
-    }
-
-    const phone = document.getElementById('heroPhone');
-
-    tl.from('.nav-shell', { yPercent: -180, opacity: 0, duration: 1.4 }, 0);
-
-    if (chars.length) {
-      gsap.set(chars, { transformPerspective: 600, transformOrigin: '50% 100%' });
-      tl.from(chars, {
-        yPercent: 120,
-        rotationX: -100,
-        opacity: 0,
-        duration: 1.3,
-        stagger: 0.024
-      }, 0.05);
-    } else if (title) {
-      tl.from(title, { y: 40, opacity: 0, duration: 1.1 }, 0.05);
-    }
-
-    tl.from('.hero-copy .eyebrow-pill', { y: 24, opacity: 0, scale: 0.92, duration: 1.1 }, 0);
-
-    if (subLines.length) tl.from(subLines, { yPercent: 105, duration: 1.2, stagger: 0.09 }, 0.5);
-    else if (subtitle) tl.from(subtitle, { y: 24, opacity: 0, duration: 1 }, 0.5);
-
-    tl.from('.hero-cta-group > *', { y: 34, opacity: 0, scale: 0.9, duration: 1.1, stagger: 0.1 }, 0.7)
-      .from('.hero-trust > *', { y: 18, opacity: 0, duration: 1, stagger: 0.06 }, 0.85);
-
-    if (phone) {
-      gsap.set(phone, { transformPerspective: 1400 });
-      tl.from(phone, {
-        y: 260,
-        rotationX: 42,
-        rotationY: -22,
-        rotationZ: -9,
-        scale: 0.8,
-        opacity: 0,
-        duration: 2,
-        ease: 'expo.out'
-      }, 0.12)
-        .from('.hero-device-stage .device-halo', { scale: 0.15, opacity: 0, duration: 2.4 }, 0.25)
-        .from('.phone-greeting > *, .phone-lotus-stage, .weather-chip, .phone-session-card', {
-          y: 18,
-          opacity: 0,
-          duration: 0.9,
-          stagger: 0.06,
-          ease: 'power3.out'
-        }, 0.75)
-        .add(() => {
-          MHA.phoneSettled = true;
-        });
-    }
-
-    tl.add(drawIn(heroShapes, { duration: 2.4, stagger: { each: 0.012, from: 'random' } }), 0.3);
-
-    return tl;
+    drawIn(heroShapes, { duration: 2.4, delay: 0.3, stagger: { each: 0.012, from: 'random' } });
   }
 
   // ---------------------------------------------------------------------------
@@ -400,9 +273,53 @@
   }
 
   // ---------------------------------------------------------------------------
-  // 5. PHONE 3D TILT (Disabled — hero phone stays fixed and steady)
+  // BIRDS: a few flocks fly across the page on their own, independent of scrolling.
+  // Each flock has its own speed, height and direction, and wraps around the edges.
   // ---------------------------------------------------------------------------
-  function buildPhoneTilt() {}
+  function buildBirds() {
+    const flocks = gsap.utils.toArray('.sky-flock');
+    if (!flocks.length) return;
+
+    const items = flocks.map((el, i) => {
+      const wings = el.querySelectorAll('.svg-stroke');
+      // wing beat
+      gsap.to(wings, {
+        scaleY: 0.45,
+        transformOrigin: '50% 50%',
+        duration: 0.4 + Math.random() * 0.25,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+        stagger: { each: 0.11, from: 'random' }
+      });
+      // flip the art once so flocks that fly left face left
+      const dir = parseFloat(el.dataset.dir || '1') < 0 ? -1 : 1;
+      gsap.set(el.querySelector('.sky-flock-flip'), { scaleX: dir });
+      return {
+        setX: gsap.quickSetter(el, 'x', 'px'),
+        setY: gsap.quickSetter(el, 'y', 'px'),
+        speed: parseFloat(el.dataset.idle || '14') * dir, // pixels per second
+        top: parseFloat(el.dataset.top || '30') / 100,
+        size: el.offsetWidth || 120,
+        phase: Math.random() * Math.PI * 2,
+        x: (window.innerWidth + 200) * (i / flocks.length) // stagger start positions
+      };
+    });
+
+    gsap.ticker.add((time, deltaTime) => {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const dt = Math.min(deltaTime, 100) / 1000;
+      items.forEach((b) => {
+        const span = w + b.size * 2;
+        b.x += b.speed * dt;
+        const x = ((b.x % span) + span) % span - b.size;
+        const yy = h * b.top + Math.sin(time * 0.7 + b.phase) * 16 + Math.sin(time * 0.31 + b.phase * 2) * 10;
+        b.setX(x);
+        b.setY(yy);
+      });
+    });
+  }
 
   // ---------------------------------------------------------------------------
   // 6. NAVIGATION
@@ -465,122 +382,6 @@
           else activeSet.delete(a);
           refreshIndicator();
         }
-      });
-    });
-  }
-
-  // ---------------------------------------------------------------------------
-  // 7. CUSTOM CURSOR + MAGNETIC BUTTONS
-  // ---------------------------------------------------------------------------
-  function buildCursor() {
-    if (!finePointer) return;
-
-    const labels = [
-      ['.bento-card', 'Explore'],
-      ['.atlas-medallion', 'Feel'],
-      ['.breath-mandala-stage', 'Breathe'],
-      ['.story-card', 'Read']
-    ];
-    labels.forEach(([sel, text]) => {
-      document.querySelectorAll(sel).forEach((el) => {
-        if (!el.hasAttribute('data-cursor')) el.setAttribute('data-cursor', text);
-      });
-    });
-
-    const dot = document.createElement('div');
-    dot.className = 'cursor-dot';
-    const ring = document.createElement('div');
-    ring.className = 'cursor-ring';
-    const label = document.createElement('span');
-    label.className = 'cursor-label';
-    ring.appendChild(label);
-    document.body.append(ring, dot);
-    html.classList.add('has-cursor');
-
-    gsap.set([dot, ring], { xPercent: -50, yPercent: -50 });
-    const dx = gsap.quickTo(dot, 'x', { duration: 0.12, ease: 'power3' });
-    const dy = gsap.quickTo(dot, 'y', { duration: 0.12, ease: 'power3' });
-    const rxTo = gsap.quickTo(ring, 'x', { duration: 0.55, ease: 'power3' });
-    const ryTo = gsap.quickTo(ring, 'y', { duration: 0.55, ease: 'power3' });
-
-    let visible = false;
-    window.addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      dx(e.clientX);
-      dy(e.clientY);
-      rxTo(e.clientX);
-      ryTo(e.clientY);
-      if (!visible) {
-        visible = true;
-        gsap.to([dot, ring], { opacity: 1, duration: 0.3 });
-      }
-    });
-    html.addEventListener('mouseleave', () => {
-      visible = false;
-      gsap.to([dot, ring], { opacity: 0, duration: 0.3 });
-    });
-
-    let state = '';
-    function setState(next, text) {
-      if (next === state && (next !== 'label' || text === label.textContent)) return;
-      state = next;
-      ring.classList.toggle('is-hover', next === 'hover');
-      ring.classList.toggle('is-label', next === 'label');
-      if (next === 'label') {
-        label.textContent = text;
-        gsap.to(ring, { width: 84, height: 84, duration: 0.6, ease: 'expo.out', overwrite: 'auto' });
-        gsap.to(label, { opacity: 1, duration: 0.3, delay: 0.1 });
-        gsap.to(dot, { scale: 0, duration: 0.3 });
-      } else {
-        const size = next === 'hover' ? 58 : next === 'text' ? 8 : 38;
-        gsap.to(ring, { width: size, height: size, duration: 0.6, ease: 'expo.out', overwrite: 'auto' });
-        gsap.to(label, { opacity: 0, duration: 0.15 });
-        gsap.to(dot, { scale: next === 'hover' ? 0.5 : 1, duration: 0.3 });
-      }
-    }
-
-    document.addEventListener('pointerover', (e) => {
-      const t = e.target;
-      if (!(t instanceof Element)) return;
-      if (t.closest('input, textarea')) return setState('text');
-      if (t.closest('a, button, [role="button"]')) return setState('hover');
-      const labelled = t.closest('[data-cursor]');
-      if (labelled) return setState('label', labelled.getAttribute('data-cursor'));
-      setState('default');
-    });
-
-    window.addEventListener('pointerdown', () => gsap.to(ring, { scale: 0.82, duration: 0.2 }));
-    window.addEventListener('pointerup', () => gsap.to(ring, { scale: 1, duration: 0.5, ease: 'elastic.out(1, 0.4)' }));
-  }
-
-  function buildMagnetic() {
-    if (!finePointer) return;
-    document.querySelectorAll('.btn, .store-btn').forEach((el) => {
-      el.classList.add('is-magnetic');
-      const xTo = gsap.quickTo(el, 'x', { duration: 0.9, ease: 'elastic.out(1, 0.35)' });
-      const yTo = gsap.quickTo(el, 'y', { duration: 0.9, ease: 'elastic.out(1, 0.35)' });
-      const kids = Array.from(el.children).map((k) => ({
-        x: gsap.quickTo(k, 'x', { duration: 0.9, ease: 'elastic.out(1, 0.35)' }),
-        y: gsap.quickTo(k, 'y', { duration: 0.9, ease: 'elastic.out(1, 0.35)' })
-      }));
-      el.addEventListener('pointermove', (e) => {
-        const r = el.getBoundingClientRect();
-        const mx = e.clientX - (r.left + r.width / 2);
-        const my = e.clientY - (r.top + r.height / 2);
-        xTo(mx * 0.3);
-        yTo(my * 0.4);
-        kids.forEach((k) => {
-          k.x(mx * 0.12);
-          k.y(my * 0.12);
-        });
-      });
-      el.addEventListener('pointerleave', () => {
-        xTo(0);
-        yTo(0);
-        kids.forEach((k) => {
-          k.x(0);
-          k.y(0);
-        });
       });
     });
   }
@@ -840,96 +641,6 @@
   }
 
   // ---------------------------------------------------------------------------
-  // 11. APP EXPLORER: pinned, scroll-driven chapters
-  // ---------------------------------------------------------------------------
-  function buildExplorer() {
-    const section = document.querySelector('.app-explorer-section');
-    const grid = document.querySelector('.explorer-grid');
-    if (!section || !grid) return;
-
-    const chapters = gsap.utils.toArray('.chapter-item');
-    chapters.forEach((btn) => {
-      const bar = document.createElement('span');
-      bar.className = 'chapter-progress';
-      bar.setAttribute('aria-hidden', 'true');
-      bar.appendChild(document.createElement('span'));
-      btn.appendChild(bar);
-    });
-    const bars = chapters.map((b) => b.querySelector('.chapter-progress span'));
-
-    // Entrance
-    gsap.set('.phone-explorer', { transformPerspective: 1400 });
-    const enter = gsap.timeline({ scrollTrigger: { trigger: section, start: 'top 72%', once: true } });
-    enter
-      .from(chapters, {
-        x: -60,
-        opacity: 0,
-        duration: 1.2,
-        stagger: 0.1,
-        ease: 'expo.out',
-        // their CSS transform transition (for the hover nudge) would fight the tween
-        onStart: () => chapters.forEach((c) => (c.style.transition = 'none')),
-        onComplete: () => {
-          gsap.set(chapters, { clearProps: 'transform,opacity' });
-          chapters.forEach((c) => (c.style.transition = ''));
-        }
-      })
-      .from('.phone-explorer', {
-        y: 160,
-        rotationY: -32,
-        rotationX: 12,
-        scale: 0.86,
-        opacity: 0,
-        duration: 1.8,
-        ease: 'expo.out'
-      }, 0)
-      .from('#explorerHalo', { scale: 0.2, opacity: 0, duration: 2, ease: 'expo.out' }, 0.1);
-
-    const mm = gsap.matchMedia();
-    mm.add('(min-width: 981px)', () => {
-      if (grid.offsetHeight > window.innerHeight - 40 || !MHA.activateChapter) return undefined;
-      const keys = chapters.map((b) => b.dataset.screen);
-      let lock = false;
-      section.classList.add('is-pinned-explorer');
-
-      const st = ScrollTrigger.create({
-        trigger: grid,
-        start: 'center center',
-        end: () => `+=${window.innerHeight * keys.length * 0.75}`,
-        pin: true,
-        anticipatePin: 1,
-        onUpdate: (self) => {
-          const seg = self.progress * keys.length;
-          const idx = Math.min(keys.length - 1, Math.floor(seg));
-          const local = self.progress >= 1 ? 1 : seg - idx;
-          bars.forEach((b, i) => gsap.set(b, { scaleX: i < idx ? 1 : i === idx ? local : 0 }));
-          if (!lock && keys[idx] !== MHA.getActiveChapter()) MHA.activateChapter(keys[idx]);
-        }
-      });
-
-      MHA.onChapterClick = (key) => {
-        const i = keys.indexOf(key);
-        if (i < 0) return false;
-        lock = true;
-        MHA.activateChapter(key);
-        const y = st.start + ((i + 0.5) / keys.length) * (st.end - st.start);
-        const release = () => (lock = false);
-        if (lenis) lenis.scrollTo(y, { duration: 1.3, onComplete: release });
-        else {
-          window.scrollTo({ top: y, behavior: 'smooth' });
-          setTimeout(release, 1100);
-        }
-        return true;
-      };
-
-      return () => {
-        section.classList.remove('is-pinned-explorer');
-        MHA.onChapterClick = null;
-      };
-    });
-  }
-
-  // ---------------------------------------------------------------------------
   // 12. EMOTIONAL ATLAS: scroll-velocity marquee
   // ---------------------------------------------------------------------------
   function buildMarquee() {
@@ -1050,5 +761,6 @@
       ease: 'expo.out',
       scrollTrigger: { trigger: '.site-footer', start: 'top 98%', once: true }
     });
+  }
   }
 })();

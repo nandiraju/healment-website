@@ -5,8 +5,13 @@
 (function () {
   'use strict';
 
+  if (!window.gsap || !window.ScrollTrigger) return;
+
+  // Set everything up after the first frame has painted, so visitors see the page first.
+  requestAnimationFrame(function () { setTimeout(main, 0); });
+
+  function main() {
   gsap.registerPlugin(ScrollTrigger);
-  if (typeof Draggable !== 'undefined') gsap.registerPlugin(Draggable);
 
   // -------------------------------------------------------------------------
   // 1. HYDRATE ALL CURATED SVG ARTBOARDS WITH TIGHT AUTO-FIT VIEWBOX & GRADIENT
@@ -160,19 +165,23 @@
   const THEMES = {
     dawn: {
       name: 'Dawn Calm',
-      stops: ['#E06D7A', '#E59365', '#7D6FD8']
+      stops: ['#E06D7A', '#E59365', '#7D6FD8'],
+      bg: '#fdf8f5'
     },
     forest: {
       name: 'Forest Stillness',
-      stops: ['#257D63', '#48A784', '#C29B52']
+      stops: ['#257D63', '#48A784', '#C29B52'],
+      bg: '#f4faf6'
     },
     dusk: {
       name: 'Golden Dusk',
-      stops: ['#DE6D4D', '#CF5786', '#6D5EC4']
+      stops: ['#DE6D4D', '#CF5786', '#6D5EC4'],
+      bg: '#fbf4f0'
     },
     midnight: {
       name: 'Midnight Sanctuary',
-      stops: ['#5EEAD4', '#A78BFA', '#F472B6']
+      stops: ['#5EEAD4', '#A78BFA', '#F472B6'],
+      bg: '#0b0e1c'
     }
   };
 
@@ -184,6 +193,8 @@
   function applyAtmosphere(themeKey, instant) {
     const cfg = THEMES[themeKey] || THEMES.dawn;
     document.documentElement.setAttribute('data-theme', themeKey);
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) themeMeta.setAttribute('content', cfg.bg);
 
     // Smoothly morph SVG primary linearGradient stops with GSAP
     // (instant mode is used inside a View Transition, where the new state must be final immediately)
@@ -236,9 +247,27 @@
     });
   }
 
+  // The chosen mood is remembered and used by every page of the site.
+  const THEME_KEY = 'healment_atmosphere';
   document.querySelectorAll('.atmo-btn').forEach((btn) => {
-    btn.addEventListener('click', () => switchAtmosphere(btn.dataset.setTheme, btn));
+    btn.addEventListener('click', () => {
+      try { localStorage.setItem(THEME_KEY, btn.dataset.setTheme); } catch (e) { /* private mode */ }
+      switchAtmosphere(btn.dataset.setTheme, btn);
+    });
   });
+  try {
+    const savedTheme = localStorage.getItem(THEME_KEY);
+    if (savedTheme && THEMES[savedTheme] && savedTheme !== 'midnight') {
+      applyAtmosphere(savedTheme, true);
+      // keep the hero phone's mood chips in step with the restored mood
+      document.querySelectorAll('.weather-chip').forEach((chip) => {
+        const match = chip.dataset.themeHint === savedTheme;
+        chip.classList.toggle('active', match);
+        const tag = document.getElementById('heroWeatherTag');
+        if (match && tag) tag.textContent = chip.dataset.weather;
+      });
+    }
+  } catch (e) { /* private mode */ }
 
   // Hero phone quick weather selector also gently harmonizes theme!
   const heroWeatherTag = document.getElementById('heroWeatherTag');
@@ -449,14 +478,6 @@
     yoyo: true,
     ease: 'sine.inOut'
   });
-  gsap.to('.sc-birds', {
-    x: 18,
-    y: -9,
-    duration: 4.6,
-    repeat: -1,
-    yoyo: true,
-    ease: 'sine.inOut'
-  });
   gsap.to('.sc-rainbow', {
     scale: 1.06,
     opacity: 0.98,
@@ -563,25 +584,6 @@
     transformOrigin: '50% 100%'
   });
 
-  // App Explorer continuous live screen animations
-  gsap.to('.sv-main-art', {
-    y: -7,
-    scale: 1.05,
-    duration: 3.0,
-    repeat: -1,
-    yoyo: true,
-    ease: 'sine.inOut'
-  });
-  gsap.to('.sv-float-art', {
-    x: 10,
-    y: -8,
-    rotation: 6,
-    duration: 3.6,
-    repeat: -1,
-    yoyo: true,
-    ease: 'sine.inOut'
-  });
-
   // Interactive GSAP Stroke-Redraw on Hover for Emotional Atlas Medallions
   document.querySelectorAll('.atlas-medallion').forEach((card) => {
     card.addEventListener('mouseenter', () => {
@@ -601,22 +603,8 @@
   // -------------------------------------------------------------------------
   // 5. HERO ENTRANCE: SVG LINE-DRAWING + EDITORIAL STAGGER
   // -------------------------------------------------------------------------
-  const heroSvgs = document.querySelectorAll('.draw-hero');
-  const heroShapes = [];
-  heroSvgs.forEach((svg) => {
-    heroShapes.push(...prepareStrokeDraw(svg));
-  });
-
-  // The cinematic hero entrance (preloader -> split-text title -> 3D phone -> line-drawing),
-  // mouse/scroll depth parallax and every scroll reveal live in motion.js, which
-  // consumes these prepared shapes. Fallback: if motion.js is missing, run a simple intro.
+  // The hero entrance runs in CSS (motion.css); motion.js prepares and draws the line art.
   window.MHA = window.MHA || {};
-  window.MHA.heroShapes = heroShapes;
-  window.addEventListener('load', () => {
-    if (window.MHA.motionReady) return;
-    gsap.from('.hero-reveal', { y: 34, opacity: 0, duration: 0.95, stagger: 0.1, ease: 'power3.out' });
-    gsap.to(heroShapes, { strokeDashoffset: 0, duration: 2.1, stagger: 0.015, ease: 'power2.inOut' });
-  });
 
   // -------------------------------------------------------------------------
   // 6. INTERACTIVE BREATHING SANCTUARY ("BREATHE WITH THE SUN")
@@ -798,16 +786,6 @@
       portal.appendChild(reflection);
     });
 
-    // Subtle living pulse on portal SVG art
-    gsap.to('.portal__frame .pf-art', {
-      scale: 1.07,
-      duration: 2.8,
-      repeat: -1,
-      yoyo: true,
-      stagger: 0.25,
-      ease: 'sine.inOut'
-    });
-
     const proxy = document.createElement('div');
     const MIN_ROT = -75;
     const MAX_ROT = 75;
@@ -852,7 +830,8 @@
       updateFocusedPortal(targetRot);
     }
 
-    if (typeof Draggable !== 'undefined') {
+    function setupDrag() {
+      gsap.registerPlugin(Draggable);
       let lastX = 0;
       let lastTime = 0;
       let velocityX = 0;
@@ -898,6 +877,43 @@
           rotateTo(-ang);
         }
       });
+    }
+
+
+    // Draggable is only needed here, so it is fetched shortly before the gallery scrolls into view.
+    function enableDrag() {
+      new Promise((resolve, reject) => {
+        if (window.Draggable) return resolve();
+        const sc = document.createElement('script');
+        sc.src = 'assets/vendor/Draggable.min.js';
+        sc.onload = resolve;
+        sc.onerror = reject;
+        document.head.appendChild(sc);
+      })
+        .then(setupDrag)
+        .catch(() => {
+          // Without drag, a tap still swings a screen into focus
+          arcRing.addEventListener('click', (e) => {
+            const portal = e.target.closest('.portal');
+            if (!portal) return;
+            const ang = parseFloat(portal.dataset.ang || '0');
+            if (Math.abs(ang + currentRot) < 5 && typeof window.__openShotLightbox === 'function') {
+              window.__openShotLightbox(portal.dataset.shotSrc);
+            } else {
+              rotateTo(-ang);
+            }
+          });
+        });
+    }
+    if ('IntersectionObserver' in window) {
+      const dragIO = new IntersectionObserver((entries, obs) => {
+        if (!entries.some((en) => en.isIntersecting)) return;
+        obs.disconnect();
+        enableDrag();
+      }, { rootMargin: '900px 0px' });
+      dragIO.observe(arcViewport);
+    } else {
+      enableDrag();
     }
 
     // Horizontal trackpad/wheel swipe rotates the concave arc without blocking vertical page scroll
@@ -960,6 +976,20 @@
     });
   });
 
+  // Finale scenic valley: only fetched when the visitor is within about two screens of it
+  const finaleScene = document.querySelector('.finale-scenic');
+  if (finaleScene) {
+    const showScene = () => finaleScene.classList.add('is-loaded');
+    if ('IntersectionObserver' in window) {
+      const sceneIO = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) { showScene(); sceneIO.disconnect(); }
+      }, { rootMargin: '1800px 0px' });
+      sceneIO.observe(finaleScene.parentElement);
+    } else {
+      showScene();
+    }
+  }
+
   // Rising sunrise emblem & balloon in Grand Finale CTA
   gsap.from('.cta-sunrise', {
     y: 18,
@@ -981,14 +1011,6 @@
     yoyo: true,
     ease: 'sine.inOut'
   });
-  gsap.to('.cta-birds', {
-    x: 20,
-    y: -10,
-    duration: 5.2,
-    repeat: -1,
-    yoyo: true,
-    ease: 'sine.inOut'
-  });
   gsap.to('.cta-stars .svg-stroke', {
     opacity: 0.25,
     scale: 0.82,
@@ -1006,55 +1028,6 @@
     yoyo: true,
     stagger: 0.08,
     ease: 'sine.inOut'
-  });
-
-  // Calm Newsletter Confirmation
-  const calmForm = document.getElementById('calmForm');
-  const formFeedback = document.getElementById('formFeedback');
-  if (calmForm && formFeedback) {
-    calmForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const emailInput = document.getElementById('calmEmail');
-      formFeedback.innerHTML = '<img class="ui-icon" src="assets/icons/mail.svg" alt="" aria-hidden="true">Your first Sunday calm note is on its way. Take a slow breath today.';
-      if (emailInput) emailInput.value = '';
-      gsap.fromTo(formFeedback, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' });
-    });
-  }
-
-  // Hero iOS Screen Switcher + Live Atmosphere Sync (Midnight <-> Dawn)
-  const heroShotStack = document.getElementById('heroShotStack');
-  const heroShotPills = document.querySelectorAll('.hero-shot-pill');
-  let activeHeroShotKey = 'today';
-
-  function resolveTodayShot(theme) {
-    return theme === 'dawn' || theme === 'forest' ? 'today-dawn' : 'today-midnight';
-  }
-
-  function showHeroShot(key) {
-    if (!heroShotStack) return;
-    activeHeroShotKey = key;
-    const theme = document.documentElement.getAttribute('data-theme') || 'midnight';
-    const targetDataShot = key === 'today' ? resolveTodayShot(theme) : key;
-
-    heroShotStack.querySelectorAll('.phone-shot-img').forEach((img) => {
-      img.classList.toggle('is-active', img.dataset.shot === targetDataShot);
-    });
-
-    heroShotPills.forEach((pill) => {
-      const isMatch = pill.dataset.heroShot === key;
-      pill.classList.toggle('is-active', isMatch);
-      pill.setAttribute('aria-selected', isMatch ? 'true' : 'false');
-    });
-  }
-
-  heroShotPills.forEach((pill) => {
-    pill.addEventListener('click', () => showHeroShot(pill.dataset.heroShot));
-  });
-
-  document.addEventListener('atmosphere:change', () => {
-    if (activeHeroShotKey === 'today') {
-      showHeroShot('today');
-    }
   });
 
   // Fullscreen iOS Screenshot Lightbox (all 12 real iOS screens)
@@ -1080,6 +1053,7 @@
   const lbPrev = document.getElementById('shotLightboxPrev');
   const lbNext = document.getElementById('shotLightboxNext');
   let lbIndex = 0;
+  let lbLastFocus = null;
 
   function renderLightbox(idx) {
     lbIndex = (idx + ALL_IOS_SHOTS.length) % ALL_IOS_SHOTS.length;
@@ -1095,14 +1069,20 @@
     if (!lightbox) return;
     const found = ALL_IOS_SHOTS.findIndex((s) => s.src === src);
     renderLightbox(found >= 0 ? found : 0);
+    lbLastFocus = document.activeElement;
     lightbox.classList.add('is-open');
     document.body.style.overflow = 'hidden';
+    if (window.__lenis) window.__lenis.stop();
+    // the dialog is still visibility:hidden for the first instant of its fade-in, so focus just after
+    if (lbClose) setTimeout(() => lbClose.focus(), 60);
   }
 
   function closeLightbox() {
     if (!lightbox) return;
     lightbox.classList.remove('is-open');
     document.body.style.overflow = '';
+    if (window.__lenis) window.__lenis.start();
+    if (lbLastFocus && lbLastFocus.focus) lbLastFocus.focus();
   }
 
   window.__openShotLightbox = openLightbox;
@@ -1120,21 +1100,22 @@
     if (e.key === 'Escape') closeLightbox();
     else if (e.key === 'ArrowLeft') renderLightbox(lbIndex - 1);
     else if (e.key === 'ArrowRight') renderLightbox(lbIndex + 1);
+    else if (e.key === 'Tab') {
+      // keep keyboard focus inside the dialog
+      const f = [lbClose, lbPrev, lbNext].filter(Boolean);
+      const first = f[0];
+      const last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
   });
 
-  // Gentle toast feedback on store buttons (while allowing real App Store / Google Play navigation)
-  ['iosBtn', 'androidBtn'].forEach((id) => {
-    const btn = document.getElementById(id);
-    if (!btn) return;
-    btn.addEventListener('click', () => {
-      if (formFeedback) {
-        formFeedback.innerHTML =
-          '<img class="ui-icon" src="assets/icons/leaf.svg" alt="" aria-hidden="true">' +
-          (id === 'iosBtn'
-            ? 'Opening HealMent on the Apple App Store.'
-            : 'Opening HealMent on Google Play.');
-        gsap.fromTo(formFeedback, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.45 });
-      }
+  // Reduced motion: stop every endless ambient loop (drifting orbs, floating art, marquee)
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    gsap.globalTimeline.getChildren(false, true, true).forEach((t) => {
+      if (t.repeat && t.repeat() === -1) t.pause();
     });
-  });
+  }
+
+  }
 })();
