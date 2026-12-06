@@ -292,9 +292,9 @@ html.has-cursor textarea {
    Split-text masks (SplitText adds "<class>-mask" wrappers)
    -------------------------------------------------------------------------- */
 .st-line-mask {
-  /* breathing room so italic serif overhangs + descenders are never clipped */
-  padding: 0.04em 0.14em 0.14em;
-  margin: -0.04em -0.14em -0.14em;
+  /* generous breathing room so Instrument Serif descenders (g, y, p, q) & italic overhangs are never clipped */
+  padding: 0.08em 0.16em 0.24em;
+  margin: -0.08em -0.16em -0.24em;
 }
 /* Gradient words/chars inside <em>: each piece paints its own slice of one continuous gradient */
 em.st-painted {
