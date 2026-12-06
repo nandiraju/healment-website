@@ -8,7 +8,7 @@
    5.  Phone 3D tilt
    6.  Navigation: hide-on-scroll, progress filament, sliding section indicator
    8.  Editorial text: masked line reveals, gradient-safe word splits, scrambled kickers
-   9.  Breathing sanctuary: clip-path unveil + breath-synced particle field
+   9.  Breathing sanctuary: card entrance (the scene itself lives in breath.js)
    10. Bento worlds: 3D card entrances + hover tilt
    12. Emotional atlas: scroll-velocity marquee
    Performance: ambient loops pause off screen; no scrubbed effects on
@@ -306,6 +306,18 @@
       };
     });
 
+    // one bird object at a time: hide the page flock while the hero (which has its own birds) is on screen
+    const layer = document.querySelector('.sky-birds');
+    const heroEl = document.querySelector('.hero-section');
+    if (layer && heroEl && window.ScrollTrigger) {
+      ScrollTrigger.create({
+        trigger: heroEl,
+        start: 'top bottom',
+        end: 'bottom 30%',
+        onToggle: (self) => layer.classList.toggle('hero-view', self.isActive)
+      });
+    }
+
     gsap.ticker.add((time, deltaTime) => {
       const w = window.innerWidth;
       const h = window.innerHeight;
@@ -471,95 +483,11 @@
       });
 
       const tl = gsap.timeline({ scrollTrigger: { trigger: '#breathStage', start: 'top 82%', once: true } });
-      tl.from('#breathRing3, #breathRing2, #breathRing1', {
-        scale: 0.2,
-        opacity: 0,
-        duration: 1.8,
-        stagger: -0.15,
-        ease: 'elastic.out(1, 0.55)'
-      })
-        .from('.breath-progress-svg', { opacity: 0, scale: 0.6, duration: 1.4, ease: 'expo.out' }, 0.2)
-        .from('.mode-pill', { y: 20, opacity: 0, duration: 0.9, stagger: 0.08, ease: 'expo.out' }, 0)
+      tl.from('.mode-pill', { y: 20, opacity: 0, duration: 0.9, stagger: 0.08, ease: 'expo.out' }, 0)
         .from('.breath-hud, .breath-controls', { y: 24, opacity: 0, duration: 1, stagger: 0.1, ease: 'expo.out' }, 0.4);
     }
-
-    buildBreathParticles();
   }
 
-  // Particles orbit the mandala and are drawn inward (brighter, faster) as the
-  // core disc swells on the inhale, then drift back out on the exhale. They read
-  // the live scale GSAP is already driving, so they stay in sync with any rhythm.
-  function buildBreathParticles() {
-    const stage = document.getElementById('breathStage');
-    const core = document.getElementById('mandalaCoreDisc');
-    if (!stage || !core) return;
-
-    const canvas = document.createElement('canvas');
-    canvas.className = 'breath-particles';
-    canvas.setAttribute('aria-hidden', 'true');
-    stage.prepend(canvas);
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    const SIZE = 560;
-    const dpr = Math.min(1.5, window.devicePixelRatio || 1);
-    canvas.width = SIZE * dpr;
-    canvas.height = SIZE * dpr;
-    ctx.scale(dpr, dpr);
-    const C = SIZE / 2;
-
-    const rand = gsap.utils.random;
-    const particles = Array.from({ length: 64 }, () => ({
-      a: rand(0, Math.PI * 2),
-      r0: rand(96, 262),
-      sp: rand(0.0012, 0.0045) * (Math.random() < 0.82 ? 1 : -1),
-      size: rand(0.9, 2.4),
-      tw: rand(0, Math.PI * 2),
-      c: rand(0, 2, 1)
-    }));
-
-    const stops = ['gt-stop-1', 'gt-stop-2', 'gt-stop-3'].map((id) => document.getElementById(id));
-    let colors = ['#E06D7A', '#E59365', '#7D6FD8'];
-    let frame = 0;
-    let visible = false;
-    let ease = 0;
-
-    ScrollTrigger.create({
-      trigger: stage,
-      start: 'top bottom',
-      end: 'bottom top',
-      onToggle: (self) => (visible = self.isActive)
-    });
-
-    let lastDraw = 0;
-    gsap.ticker.add((time) => {
-      if (!visible || time - lastDraw < 1 / 30) return;
-      lastDraw = time;
-      if (frame++ % 8 === 0) {
-        colors = stops.map((s, i) => (s && s.getAttribute('stop-color')) || colors[i]);
-      }
-      const scale = gsap.getProperty(core, 'scale') || 1;
-      const target = gsap.utils.clamp(0, 1, (scale - 0.96) / 0.22);
-      ease += (target - ease) * 0.15;
-
-      ctx.clearRect(0, 0, SIZE, SIZE);
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        p.a += p.sp * 2 * (1 + ease * 2.2);
-        const r = p.r0 * (1.12 - ease * 0.52) + Math.sin(time * 0.9 + p.tw) * 7;
-        const x = C + Math.cos(p.a) * r;
-        const y = C + Math.sin(p.a) * r;
-        const edge = 1 - gsap.utils.clamp(0, 1, (r - 200) / 70);
-        const twinkle = 0.55 + 0.45 * Math.sin(time * 2.2 + p.tw);
-        ctx.globalAlpha = (0.22 + 0.6 * ease) * twinkle * edge;
-        ctx.fillStyle = colors[p.c];
-        ctx.beginPath();
-        ctx.arc(x, y, p.size * (1 + ease * 0.7), 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-    });
-  }
 
   // ---------------------------------------------------------------------------
   // 10. BENTO WORLDS

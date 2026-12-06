@@ -159,20 +159,6 @@ em.st-painted {
 }
 
 /* --------------------------------------------------------------------------
-   Breathing sanctuary: particle field
-   -------------------------------------------------------------------------- */
-.breath-particles {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 560px;
-  height: 560px;
-  margin: -280px 0 0 -280px;
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* --------------------------------------------------------------------------
    Bento cards
    -------------------------------------------------------------------------- */
 .motion-ok .bento-card.is-tilt {
@@ -314,10 +300,11 @@ em.st-painted {
   height: 100%;
   filter: url(#svg-glow);
 }
+/* only one bird object on screen at a time: the page flock steps aside while the hero's own birds show */
+.motion-ok.motion-ready .sky-birds.hero-view {
+  opacity: 0;
+}
 @media (max-width: 768px) {
-  .sky-flock:nth-child(3) {
-    display: none;
-  }
   .sky-flock .art-svg {
     filter: none;
   }

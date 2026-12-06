@@ -997,6 +997,8 @@ html[data-theme="midnight"] .hw-btn {
 }
 
 .breath-mode-pills {
+  position: relative;
+  z-index: 2;
   display: inline-flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -1027,57 +1029,27 @@ html[data-theme="midnight"] .mode-pill.active {
 }
 
 .breath-mandala-stage {
+  --stage: min(340px, 84vw);
   position: relative;
-  width: min(340px, 84vw);
-  height: min(340px, 84vw);
-  margin: 0 auto 24px;
+  width: var(--stage);
+  height: var(--stage);
+  margin: 30px auto 48px;
   display: grid;
   place-items: center;
 }
 
-.breath-aurora-glow {
+/* The scene is drawn on a canvas (breath.js) that is larger than the stage so the
+   ripples and motes can reach past the core. */
+.breath-canvas {
   position: absolute;
-  width: 210px;
-  height: 210px;
-  border-radius: 50%;
-  background: var(--accent-grad);
-  opacity: 0.24;
-  filter: blur(46px);
-}
-
-.breath-ring {
-  position: absolute;
-  border-radius: 50%;
-  border: 1px solid var(--border-subtle);
+  left: 50%;
+  top: 50%;
+  width: 165%;
+  aspect-ratio: 1;
+  height: auto;
+  transform: translate(-50%, -50%);
   pointer-events: none;
-}
-
-.breath-ring.ring-1 { width: 176px; height: 176px; opacity: 0.7; }
-.breath-ring.ring-2 { width: 256px; height: 256px; border-style: dashed; opacity: 0.45; }
-.breath-ring.ring-3 { width: 326px; height: 326px; opacity: 0.28; }
-
-.breath-progress-svg {
-  position: absolute;
-  width: 236px;
-  height: 236px;
-  transform: rotate(-90deg);
-  pointer-events: none;
-  z-index: 2;
-}
-
-.bp-track {
-  fill: none;
-  stroke: var(--border-subtle);
-  stroke-width: 1.8;
-}
-
-.bp-arc {
-  fill: none;
-  stroke-width: 2.6;
-  stroke-linecap: round;
-  stroke-dasharray: 678.58;
-  stroke-dashoffset: 678.58;
-  filter: url(#svg-glow);
+  z-index: 0;
 }
 
 .mandala-layer {
@@ -1087,18 +1059,11 @@ html[data-theme="midnight"] .mode-pill.active {
   pointer-events: none;
 }
 
-.layer-sun-outer {
-  width: 292px;
-  height: 292px;
-  opacity: 0.34;
-  z-index: 1;
-}
-
 .mandala-core-disc {
   position: relative;
   z-index: 3;
-  width: 146px;
-  height: 146px;
+  width: calc(var(--stage) * 0.43);
+  height: calc(var(--stage) * 0.43);
   border-radius: 50%;
   background: var(--surface-glass-strong);
   backdrop-filter: blur(18px);
@@ -1109,8 +1074,8 @@ html[data-theme="midnight"] .mode-pill.active {
 }
 
 .layer-lotus-core {
-  width: 82px;
-  height: 82px;
+  width: calc(var(--stage) * 0.24);
+  height: calc(var(--stage) * 0.24);
 }
 
 .mandala-layer .art-svg {
@@ -1121,6 +1086,8 @@ html[data-theme="midnight"] .mode-pill.active {
 
 /* Clean Editorial Phase Readout Below the Mandala */
 .breath-hud {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1170,8 +1137,86 @@ html[data-theme="midnight"] .mode-pill.active {
 }
 
 .bp-dot.active {
-  background: var(--accent-soft);
-  color: var(--accent-solid);
+  background: color-mix(in srgb, var(--phase-accent, var(--accent-solid)) 16%, transparent);
+  color: var(--phase-accent, var(--accent-solid));
+}
+
+.breath-cycles {
+  min-height: 1.2em;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--phase-accent, var(--accent-solid));
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.breath-cycles.show {
+  opacity: 0.9;
+  transform: none;
+}
+
+/* Compact layout: on wide screens the copy and controls sit beside a larger scene, so the
+   section is about as tall as the scene itself instead of a long single column. */
+.breathing-section { padding: 64px 0; }
+
+.breathing-pavilion {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "head" "stage" "pills" "hud" "ctrl";
+  justify-items: center;
+  padding: 34px 20px 38px;
+}
+.pavilion-header { grid-area: head; position: relative; z-index: 2; margin-bottom: 0; }
+.breath-mandala-stage { grid-area: stage; margin: 18px auto 14px; }
+.breath-mode-pills { grid-area: pills; margin-bottom: 16px; }
+.breath-hud { grid-area: hud; margin-bottom: 18px; gap: 10px; }
+.breath-controls { grid-area: ctrl; position: relative; z-index: 2; }
+.mode-pill { padding: 8px 14px; font-size: 0.8rem; }
+
+@media (max-width: 900px) {
+  .breathing-section { padding: 48px 0; }
+  .breath-mandala-stage { --stage: min(272px, 70vw); margin: 10px auto 6px; }
+  .pavilion-header .section-lead { font-size: 0.95rem; margin-bottom: 0; }
+  .pavilion-header { margin-bottom: 4px; }
+  .breath-mode-pills {
+    flex-wrap: nowrap;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    justify-content: flex-start;
+  }
+  .breath-mode-pills::-webkit-scrollbar { display: none; }
+  .mode-pill { white-space: nowrap; flex: 0 0 auto; }
+  .breath-hud { margin-bottom: 14px; }
+}
+
+@media (min-width: 901px) {
+  .breathing-pavilion {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "head  stage"
+      "pills stage"
+      "hud   stage"
+      "ctrl  stage";
+    column-gap: 48px;
+    align-content: center;
+    justify-items: start;
+    text-align: left;
+    padding: 44px 56px;
+  }
+  .pavilion-header { margin: 0 0 20px; max-width: 560px; }
+  .breath-mode-pills { margin-bottom: 22px; }
+  .breath-mode-pills .mode-pill { padding: 9px 16px; font-size: 0.84rem; }
+  .breath-hud { align-items: flex-start; margin-bottom: 24px; }
+  .breath-readout { align-items: flex-start; }
+  .breath-mandala-stage {
+    --stage: min(460px, 38vw);
+    margin: 0;
+    align-self: center;
+  }
 }
 
 /* ==========================================================================
@@ -2118,7 +2163,7 @@ html:not([data-theme="midnight"]) .stage-floor {
   .nav-actions .btn-sm { display: none; }
   .hero-section { padding-top: 112px; }
   .phone-frame { width: 276px; }
-  .breathing-pavilion { padding: 42px 20px; }
+  .breathing-pavilion { padding: 28px 14px 30px; }
   .calm-newsletter { flex-direction: column; border-radius: 22px; padding: 10px; }
 }
 

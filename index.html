@@ -183,13 +183,7 @@
 
   <!-- Birds that glide across the page as you scroll (see buildBirds in motion.js) -->
   <div class="sky-birds" aria-hidden="true">
-    <div class="sky-flock" data-top="19" data-idle="46" style="--s:168px">
-      <div class="sky-flock-flip"><svg class="art-svg" data-art="29" data-grad="grad-dawn" viewBox="0 0 256 256"></svg></div>
-    </div>
-    <div class="sky-flock" data-dir="-1" data-top="52" data-idle="28" style="--s:104px">
-      <div class="sky-flock-flip"><svg class="art-svg" data-art="29" data-grad="grad-dawn" viewBox="0 0 256 256"></svg></div>
-    </div>
-    <div class="sky-flock" data-top="76" data-idle="62" style="--s:78px">
+    <div class="sky-flock" data-top="26" data-idle="40" style="--s:136px">
       <div class="sky-flock-flip"><svg class="art-svg" data-art="29" data-grad="grad-dawn" viewBox="0 0 256 256"></svg></div>
     </div>
   </div>
@@ -412,24 +406,8 @@
             <button class="mode-pill" data-pattern="3,2,4,1" data-name="Quick Reset" type="button">Quick Reset · 3-2-4</button>
           </div>
 
-          <!-- Clean Concentric Breathing Mandala (Zero Colliding Strokes) -->
+          <!-- Living breathing scene: breath.js draws the petals, aurora, ripples and progress ring on a canvas behind the core -->
           <div class="breath-mandala-stage" id="breathStage">
-            <div class="breath-aurora-glow" id="breathGlow"></div>
-            <div class="breath-ring ring-3" id="breathRing3"></div>
-            <div class="breath-ring ring-2" id="breathRing2"></div>
-            <div class="breath-ring ring-1" id="breathRing1"></div>
-
-            <!-- Live GSAP Circular Progress Track -->
-            <svg class="breath-progress-svg" viewBox="0 0 240 240" aria-hidden="true">
-              <circle class="bp-track" cx="120" cy="120" r="108" />
-              <circle class="bp-arc" id="breathProgressArc" cx="120" cy="120" r="108" stroke="url(#grad-theme)" />
-            </svg>
-
-            <!-- Wide, Delicate Sun Halo (Separated Cleanly from Center Core) -->
-            <div class="mandala-layer layer-sun-outer" id="mandalaSunOuter">
-              <svg class="art-svg" data-art="24" data-grad="grad-theme" data-stroke-mult="0.65" viewBox="0 0 256 256"></svg>
-            </div>
-
             <!-- Frosted Inner Sanctuary Core with Breathing Lotus -->
             <div class="mandala-core-disc" id="mandalaCoreDisc">
               <div class="mandala-layer layer-lotus-core" id="mandalaLotus">
@@ -441,9 +419,10 @@
           <!-- Clean Editorial Phase Readout Below the Mandala (Never Overlaps Art) -->
           <div class="breath-hud">
             <div class="breath-readout">
-              <span class="breath-phase" id="breathPhase">Ready to Breathe</span>
+              <span class="breath-phase" id="breathPhase" aria-live="polite">Ready to Breathe</span>
               <span class="breath-count" id="breathCount">Select a rhythm and press begin</span>
             </div>
+            <span class="breath-cycles" id="breathCycles"></span>
             <div class="breath-phase-dots" aria-hidden="true">
               <span class="bp-dot" data-step="0">Inhale</span>
               <span class="bp-dot" data-step="1">Hold</span>
@@ -453,7 +432,7 @@
           </div>
 
           <div class="breath-controls">
-            <button class="btn btn-primary btn-lg" id="breathToggleBtn" type="button">
+            <button class="btn btn-primary btn-lg" id="breathToggleBtn" type="button" aria-pressed="false">
               <span id="breathBtnLabel">Begin Breathing Session</span>
             </button>
           </div>
@@ -940,5 +919,6 @@
   <script src="app.js" defer></script>
   <!-- Cinematic motion layer: split-text and scroll choreography -->
   <script src="motion.js" defer></script>
+  <script src="breath.js" defer></script>
 </body>
 </html>

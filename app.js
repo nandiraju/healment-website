@@ -548,133 +548,6 @@
   // -------------------------------------------------------------------------
   // 6. INTERACTIVE BREATHING SANCTUARY ("BREATHE WITH THE SUN")
   // -------------------------------------------------------------------------
-  let breathActive = false;
-  let breathTl = null;
-  let breathPattern = [4, 4, 4, 4];
-
-  const breathBtn = document.getElementById('breathToggleBtn');
-  const breathBtnLabel = document.getElementById('breathBtnLabel');
-  const breathPhaseEl = document.getElementById('breathPhase');
-  const breathCountEl = document.getElementById('breathCount');
-
-  // Always-alive ambient mandala choreography (clean concentric breathing)
-  const ARC_LEN = 678.58;
-  const breathArc = document.getElementById('breathProgressArc');
-  const phaseDots = document.querySelectorAll('.bp-dot');
-
-  function setActivePhaseDot(idx) {
-    phaseDots.forEach((dot) => {
-      dot.classList.toggle('active', parseInt(dot.dataset.step, 10) === idx);
-    });
-  }
-
-  gsap.to('#mandalaSunOuter', {
-    rotation: 360,
-    duration: 48,
-    repeat: -1,
-    ease: 'none'
-  });
-
-  const idleMandalaTl = gsap.timeline({ repeat: -1, yoyo: true });
-  idleMandalaTl
-    .to('#mandalaCoreDisc', { scale: 1.05, duration: 3.4, ease: 'sine.inOut' }, 0)
-    .to('#mandalaLotus', { scale: 1.08, duration: 3.4, ease: 'sine.inOut' }, 0)
-    .to('#breathGlow', { scale: 1.16, opacity: 0.34, duration: 3.4, ease: 'sine.inOut' }, 0);
-
-  function updateCountdown(phaseLabel, seconds, stepIdx) {
-    if (!breathPhaseEl || !breathCountEl) return;
-    setActivePhaseDot(stepIdx);
-    breathPhaseEl.textContent = phaseLabel;
-    const obj = { t: seconds };
-    breathCountEl.textContent = `${seconds}s remaining`;
-    gsap.to(obj, {
-      t: 1,
-      duration: seconds,
-      ease: 'none',
-      onUpdate: () => {
-        if (breathActive) {
-          breathCountEl.textContent = `${Math.ceil(obj.t)}s remaining`;
-        }
-      }
-    });
-  }
-
-  function startBreathing() {
-    idleMandalaTl.pause();
-    if (breathTl) breathTl.kill();
-    breathActive = true;
-    if (breathBtnLabel) breathBtnLabel.textContent = 'Pause Breathing Session';
-
-    const [inhale, hold1, exhale, hold2] = breathPattern;
-
-    breathTl = gsap.timeline({ repeat: -1 });
-
-    // INHALE: Core disc, lotus, rings, aurora expand & progress arc fills smoothly
-    breathTl.call(() => updateCountdown('Inhale Slowly', inhale, 0));
-    breathTl.fromTo(breathArc, { strokeDashoffset: ARC_LEN }, { strokeDashoffset: 0, duration: inhale, ease: 'sine.inOut' }, '<');
-    breathTl.to('#mandalaCoreDisc', { scale: 1.18, duration: inhale, ease: 'sine.inOut' }, '<');
-    breathTl.to('#mandalaLotus', { scale: 1.16, duration: inhale, ease: 'sine.inOut' }, '<');
-    breathTl.to('#mandalaSunOuter', { scale: 1.1, opacity: 0.52, duration: inhale, ease: 'sine.inOut' }, '<');
-    breathTl.to('#breathGlow', { scale: 1.5, opacity: 0.45, duration: inhale, ease: 'sine.inOut' }, '<');
-    breathTl.to('#breathRing1', { scale: 1.24, duration: inhale, ease: 'sine.inOut' }, '<');
-    breathTl.to('#breathRing2', { scale: 1.14, rotation: '+=18', duration: inhale, ease: 'sine.inOut' }, '<');
-
-    // HOLD 1
-    if (hold1 > 0) {
-      breathTl.call(() => updateCountdown('Hold Gently', hold1, 1));
-      breathTl.to('#breathGlow', { opacity: 0.52, duration: hold1, ease: 'sine.inOut' });
-    }
-
-    // EXHALE: Everything settles softly inward & progress arc unwinds
-    breathTl.call(() => updateCountdown('Exhale & Release', exhale, 2));
-    breathTl.to(breathArc, { strokeDashoffset: ARC_LEN, duration: exhale, ease: 'sine.inOut' }, '<');
-    breathTl.to('#mandalaCoreDisc', { scale: 0.96, duration: exhale, ease: 'sine.inOut' }, '<');
-    breathTl.to('#mandalaLotus', { scale: 0.94, duration: exhale, ease: 'sine.inOut' }, '<');
-    breathTl.to('#mandalaSunOuter', { scale: 0.96, opacity: 0.28, duration: exhale, ease: 'sine.inOut' }, '<');
-    breathTl.to('#breathGlow', { scale: 0.94, opacity: 0.18, duration: exhale, ease: 'sine.inOut' }, '<');
-    breathTl.to('#breathRing1', { scale: 0.95, duration: exhale, ease: 'sine.inOut' }, '<');
-    breathTl.to('#breathRing2', { scale: 0.97, rotation: '+=12', duration: exhale, ease: 'sine.inOut' }, '<');
-
-    // HOLD 2 (Rest)
-    if (hold2 > 0) {
-      breathTl.call(() => updateCountdown('Rest in Stillness', hold2, 3));
-      breathTl.to('#mandalaLotus', { scale: 0.96, duration: hold2, ease: 'sine.inOut' });
-    }
-  }
-
-  function stopBreathing() {
-    breathActive = false;
-    if (breathTl) breathTl.kill();
-    setActivePhaseDot(-1);
-    if (breathBtnLabel) breathBtnLabel.textContent = 'Begin Breathing Session';
-    if (breathPhaseEl) breathPhaseEl.textContent = 'Ready to Breathe';
-    if (breathCountEl) breathCountEl.textContent = 'Select a rhythm and press begin';
-
-    gsap.to(breathArc, { strokeDashoffset: ARC_LEN, duration: 0.6, ease: 'power2.out' });
-    gsap.to(['#mandalaCoreDisc', '#mandalaLotus', '#mandalaSunOuter', '#breathGlow', '#breathRing1', '#breathRing2'], {
-      scale: 1,
-      duration: 0.8,
-      ease: 'power2.out',
-      onComplete: () => idleMandalaTl.restart()
-    });
-  }
-
-  if (breathBtn) {
-    breathBtn.addEventListener('click', () => {
-      if (breathActive) stopBreathing();
-      else startBreathing();
-    });
-  }
-
-  document.querySelectorAll('.mode-pill').forEach((pill) => {
-    pill.addEventListener('click', () => {
-      document.querySelectorAll('.mode-pill').forEach((p) => p.classList.remove('active'));
-      pill.classList.add('active');
-      breathPattern = pill.dataset.pattern.split(',').map(Number);
-      if (breathActive) startBreathing();
-    });
-  });
-
   // Hero "Try a 16s Breath" button scrolls smoothly & auto-starts the session!
   const heroBreathTrigger = document.getElementById('heroBreathTrigger');
   if (heroBreathTrigger) {
@@ -682,7 +555,8 @@
       const target = document.getElementById('breathe');
       if (target) {
         const begin = () => {
-          if (!breathActive) startBreathing();
+          const br = window.MHA && window.MHA.breath;
+          if (br && !br.isActive()) br.start();
         };
         if (window.__lenis) {
           const stage = document.getElementById('breathStage') || target;
