@@ -929,8 +929,8 @@
   }
 
   window.MHA.marquees = [
-    animateMarquee('#marqueeRow1', -1, 42),
-    animateMarquee('#marqueeRow2', 1, 46)
+    animateMarquee('#marqueeRow1', -1, 95),
+    animateMarquee('#marqueeRow2', 1, 105)
   ].filter(Boolean);
 
   // -------------------------------------------------------------------------

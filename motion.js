@@ -937,8 +937,6 @@
     const wrapper = document.querySelector('.marquee-wrapper');
     if (!tweens.length || !wrapper) return;
 
-    let target = 0;
-    let current = 0;
     let base = 1;
     let baseTarget = 1;
     let active = false;
@@ -947,21 +945,16 @@
       trigger: '.atlas-section',
       start: 'top bottom',
       end: 'bottom top',
-      onToggle: (self) => (active = self.isActive),
-      onUpdate: (self) => {
-        target = gsap.utils.clamp(-7, 7, self.getVelocity() / 260);
-      }
+      onToggle: (self) => (active = self.isActive)
     });
 
-    wrapper.addEventListener('pointerenter', () => (baseTarget = 0.18));
+    wrapper.addEventListener('pointerenter', () => (baseTarget = 0.15));
     wrapper.addEventListener('pointerleave', () => (baseTarget = 1));
 
     gsap.ticker.add(() => {
       if (!active) return;
-      target *= 0.9;
-      current += (target - current) * 0.12;
       base += (baseTarget - base) * 0.06;
-      tweens.forEach((t) => t.timeScale(base + current));
+      tweens.forEach((t) => t.timeScale(base));
     });
 
     gsap.from('.marquee-wrapper', {
