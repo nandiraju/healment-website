@@ -2247,10 +2247,15 @@ html:not([data-theme="midnight"]) .stage-floor {
 }
 
 /* 3D Concave Reflection Amphitheater — Real iOS Screenshot Portals */
+.arc-camera {
+  transform: translateY(-16px) translateZ(395px);
+}
+
 .portal--shot {
   width: 174px;
   margin-left: -87px;
   margin-top: -190px;
+  transform: rotateY(var(--ang)) translateZ(-840px);
 }
 
 .portal__frame--shot {
@@ -2484,4 +2489,35 @@ html[data-theme="forest"] .cta-scenic-bg {
 html[data-theme="midnight"] .cta-scenic-bg {
   background-image: url('assets/backgrounds/hills-night.webp');
   opacity: 0.38;
+}
+
+/* Footer Author & Creator Backlinks */
+.footer-author {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-subtle);
+  text-align: center;
+}
+
+.footer-author p {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  line-height: 1.6;
+}
+
+.footer-author a {
+  color: var(--ink-secondary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.footer-author a:hover {
+  color: var(--accent-primary);
+}
+
+.footer-author span[aria-hidden="true"] {
+  margin: 0 8px;
+  opacity: 0.6;
 }

@@ -809,8 +809,8 @@
     });
 
     const proxy = document.createElement('div');
-    const MIN_ROT = -65;
-    const MAX_ROT = 65;
+    const MIN_ROT = -75;
+    const MAX_ROT = 75;
     const DEG_PER_PX = 0.14;
 
     let currentRot = 0;
