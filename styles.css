@@ -538,51 +538,11 @@ html[data-theme="midnight"] .btn-primary {
   filter: url(#svg-glow);
 }
 
-.item-sun {
-  width: 118px;
-  height: 118px;
-  top: 11%;
-  left: 46%;
-  opacity: 0.85;
-  transition: opacity 0.8s ease, transform 0.8s ease;
-}
-
-.item-moon {
-  width: 96px;
-  height: 96px;
-  top: 11%;
-  left: 47%;
-  opacity: 0;
-  transform: translateY(20px) scale(0.85);
-  transition: opacity 0.8s ease, transform 0.8s ease;
-}
-
-html[data-theme="midnight"] .item-sun {
-  opacity: 0;
-  transform: translateY(-20px) scale(0.8);
-}
-
-html[data-theme="midnight"] .item-moon {
-  opacity: 0.92;
-  transform: translateY(0) scale(1);
-}
-
 .item-stars-1 { width: 64px; height: 64px; top: 15%; left: 7%; opacity: 0.55; }
 .item-stars-2 { width: 58px; height: 58px; top: 13%; right: 7%; opacity: 0.55; }
 
-.item-cloud-1 { width: 105px; height: 105px; top: 12%; left: 19%; opacity: 0.5; }
-.item-cloud-2 { width: 120px; height: 120px; top: 19%; right: 17%; opacity: 0.45; }
-.item-cloud-3 { width: 88px; height: 88px; top: 46%; left: 44%; opacity: 0.35; }
-
 .item-balloon { width: 96px; height: 96px; top: 24%; left: 53%; opacity: 0.72; }
 .item-birds { width: 86px; height: 86px; top: 27%; left: 34%; opacity: 0.6; }
-.item-butterflies { width: 64px; height: 64px; bottom: 26%; left: 48%; opacity: 0.65; }
-
-.item-mountains-left { width: 220px; height: 220px; bottom: -52px; left: 2%; opacity: 0.36; }
-.item-mountains-right { width: 250px; height: 250px; bottom: -58px; right: 2%; opacity: 0.34; }
-.item-hills-center { width: 320px; height: 320px; bottom: -120px; left: 36%; opacity: 0.28; }
-.item-tree-left { width: 90px; height: 90px; bottom: 16px; left: 16%; opacity: 0.42; }
-.item-tree-right { width: 88px; height: 88px; bottom: 18px; right: 16%; opacity: 0.4; }
 
 /* Hero Layout */
 .hero-grid {

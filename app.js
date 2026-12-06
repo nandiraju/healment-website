@@ -324,23 +324,6 @@
   });
 
   // Continuous living GSAP SVG motion for Hero Diorama
-  gsap.to('.float-cloud-slow', {
-    x: 42,
-    duration: 11,
-    repeat: -1,
-    yoyo: true,
-    ease: 'sine.inOut',
-    stagger: 1.4
-  });
-
-  gsap.to('.float-cloud-med', {
-    x: -44,
-    duration: 9.5,
-    repeat: -1,
-    yoyo: true,
-    ease: 'sine.inOut'
-  });
-
   // Hot Air Balloon: graceful rise + pendulum sway
   gsap.to('.float-vertical', {
     y: -26,
@@ -372,25 +355,6 @@
     transformOrigin: '50% 50%'
   });
 
-  // Butterflies: organic flight + rapid gentle wing-flutter
-  gsap.to('.float-flutter', {
-    y: -20,
-    x: 16,
-    rotation: -8,
-    duration: 3.2,
-    repeat: -1,
-    yoyo: true,
-    ease: 'sine.inOut'
-  });
-  gsap.to('.item-butterflies .art-svg', {
-    scaleX: 0.78,
-    duration: 0.42,
-    repeat: -1,
-    yoyo: true,
-    ease: 'sine.inOut',
-    transformOrigin: '50% 50%'
-  });
-
   // Twinkling Hero Stars (per-path staggered sparkle)
   gsap.to('.item-stars-1 .svg-stroke, .item-stars-2 .svg-stroke', {
     opacity: 0.25,
@@ -399,31 +363,6 @@
     repeat: -1,
     yoyo: true,
     stagger: 0.35,
-    ease: 'sine.inOut',
-    transformOrigin: '50% 50%'
-  });
-
-  // Sun continuous rotation + radiant pulse; Moon gentle tilt
-  gsap.to('.item-sun .art-svg', {
-    rotation: 360,
-    duration: 42,
-    repeat: -1,
-    ease: 'none',
-    transformOrigin: '50% 50%'
-  });
-  gsap.to('.item-sun', {
-    scale: 1.09,
-    duration: 3.2,
-    repeat: -1,
-    yoyo: true,
-    ease: 'sine.inOut'
-  });
-  gsap.to('.item-moon .art-svg', {
-    rotation: 10,
-    scale: 1.06,
-    duration: 4.5,
-    repeat: -1,
-    yoyo: true,
     ease: 'sine.inOut',
     transformOrigin: '50% 50%'
   });
