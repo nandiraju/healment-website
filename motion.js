@@ -455,6 +455,11 @@
       label.textContent = text;
       kicker.append(line, label);
 
+      // Reserve the final height so scrambled letters can never wrap and push the page around
+      const finalH = kicker.getBoundingClientRect().height;
+      if (finalH) kicker.style.height = finalH + 'px';
+      if (finalH && finalH < 30) kicker.style.whiteSpace = 'nowrap';
+
       const tl = gsap.timeline({ scrollTrigger: { trigger: kicker, start: 'top 90%', once: true } });
       tl.from(line, { scaleX: 0, duration: 0.9, ease: 'expo.out' });
       if (hasScramble) {

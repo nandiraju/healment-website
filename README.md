@@ -25,12 +25,14 @@ and applied on every page.
 
 - Nothing blocks the first paint. All scripts are `defer`; `app.js` and `motion.js` start after the first frame.
 - The hero text, buttons and phone animate in with plain CSS (`motion.css`), so the real content is visible immediately.
-- Fonts are hosted in `assets/fonts/` (latin subset). The two used above the fold are preloaded.
+- Fonts are hosted in `assets/fonts/` (latin subset). The three used above the fold are preloaded.
 - Draggable (used only by the 3D gallery) is fetched shortly before the gallery scrolls into view.
 - Gallery screenshots ship in two sizes (`name.webp` 600 px and `name-450.webp`) chosen with `srcset`.
 - Endless background animations pause while their section is off screen, and stop entirely for visitors who
   prefer reduced motion.
 - On phones the heaviest paint effects (backdrop blur, SVG glow, one background orb) are switched off in `motion.css`.
+- Pressing Begin in the breathing section opens the scene full screen (`breath.js`, styles at the end of `styles.css`).
+  Esc, the close button or End session leaves it.
 - The page uses the normal system cursor. There are no custom cursor effects.
 
 ## Scripts

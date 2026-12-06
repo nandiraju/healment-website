@@ -10,6 +10,10 @@
      - a small burst of sparkles each time a full breath cycle completes
    The core disc and lotus icon stay in the page (crisp text and line art); the canvas
    is drawn behind them. It only draws while the stage is on screen.
+
+   Pressing Begin opens the same scene full screen on a deep night sky (stars, drifting
+   light, a small end button, Esc to leave). The controls fade away after a few seconds
+   so nothing competes with the breathing.
    ========================================================================== */
 (function () {
   'use strict';
@@ -53,9 +57,10 @@
     canvas.width = Math.round(SIZE * dpr);
     canvas.height = Math.round(SIZE * dpr);
     stage.prepend(canvas);
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const inlineCtx = canvas.getContext('2d');
+    if (!inlineCtx) return;
+    inlineCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    let ctx = inlineCtx; // the full screen view swaps this while it is open
 
     // -----------------------------------------------------------------------
     // State
@@ -64,6 +69,7 @@
       b: 0.3,        // breath fill, 0..1
       cp: 0,         // progress through the current cycle, 0..1
       intro: 0,      // entrance, 0..1
+      immIntro: 0,   // full screen entrance, 0..1
       mode: 'idle',  // idle | lead | run
       phase: -1,
       cycles: 0
@@ -73,6 +79,69 @@
     let tl = null;
     let countTween = null;
     let visible = false;
+
+    // -----------------------------------------------------------------------
+    // Full screen view
+    // -----------------------------------------------------------------------
+    const imm = { open: false, closing: false, fs: false, w: 0, h: 0, k: 1, dpr: 1, ctx: null, calmT: null, prevFocus: null, closeT: null };
+    const immEl = document.createElement('div');
+    immEl.className = 'breath-immersive';
+    immEl.id = 'breathImmersive';
+    immEl.hidden = true;
+    immEl.setAttribute('role', 'dialog');
+    immEl.setAttribute('aria-modal', 'true');
+    immEl.setAttribute('aria-label', 'Guided breathing session');
+    immEl.innerHTML =
+      '<canvas class="imm-canvas" aria-hidden="true"></canvas>' +
+      '<div class="imm-core" id="immCore"></div>' +
+      '<button type="button" class="imm-close" aria-label="End breathing session">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
+      '<div class="imm-hud">' +
+        '<span class="imm-phase" aria-live="polite">Get comfortable</span>' +
+        '<span class="imm-count"></span>' +
+        '<span class="imm-cycles"></span></div>' +
+      '<div class="imm-foot">' +
+        '<div class="imm-dots" aria-hidden="true"><span>Inhale</span><span>Hold</span><span>Exhale</span><span>Rest</span></div>' +
+        '<button type="button" class="imm-sound" role="switch" aria-checked="true" aria-label="Sound">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><path class="imm-waves" d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/></svg>' +
+          '<span class="imm-sound-label">Sound</span><span class="imm-switch" aria-hidden="true"><i></i></span></button>' +
+        '<button type="button" class="imm-end">End session</button>' +
+        '<p class="imm-hint">Esc to leave</p></div>';
+    document.body.appendChild(immEl);
+    const immCanvas = immEl.querySelector('.imm-canvas');
+    imm.ctx = immCanvas.getContext('2d');
+    const immCore = immEl.querySelector('#immCore');
+    const immClose = immEl.querySelector('.imm-close');
+    const immEnd = immEl.querySelector('.imm-end');
+    const immSound = immEl.querySelector('.imm-sound');
+    const immPhase = immEl.querySelector('.imm-phase');
+    const immCount = immEl.querySelector('.imm-count');
+    const immCycles = immEl.querySelector('.imm-cycles');
+    const immDots = immEl.querySelectorAll('.imm-dots span');
+    const setImmCoreScale = gsap.quickSetter(immCore, 'scale');
+    const setImmCoreOpacity = gsap.quickSetter(immCore, 'opacity');
+    let setImmLotusScale = null;
+
+    // a soft starfield and a few large drifting lights behind the scene
+    const stars = Array.from({ length: reduce ? 60 : coarse ? 70 : 130 }, () => ({
+      x: Math.random(), y: Math.random(), r: 0.5 + Math.random() * 1.2,
+      tw: Math.random() * 6.28, sp: 0.004 + Math.random() * 0.012
+    }));
+    const lights = [
+      { x: 0.2, y: 0.3, s: 0.34, c: 0, ph: 0 },
+      { x: 0.82, y: 0.6, s: 0.4, c: 1, ph: 2 },
+      { x: 0.5, y: 0.98, s: 0.5, c: 0, ph: 4 }
+    ];
+
+    function sizeImm() {
+      imm.w = window.innerWidth;
+      imm.h = window.innerHeight;
+      imm.dpr = Math.min(window.devicePixelRatio || 1, coarse ? 1.25 : 1.5);
+      immCanvas.width = Math.round(imm.w * imm.dpr);
+      immCanvas.height = Math.round(imm.h * imm.dpr);
+      imm.k = Math.min(imm.w * 1.1, imm.h * 0.8) / SIZE * 1.06;
+      immEl.style.setProperty('--imm-core', Math.round(146 * imm.k) + 'px');
+    }
 
     // Two colours per state: [r, g, b, r, g, b]. Dark scene uses bright light, the
     // light themes use deeper, more saturated tones so it stays visible on pale paper.
@@ -101,7 +170,8 @@
     let palKey = 'idle';
     let palDark = null;
 
-    const isDark = () => html.getAttribute('data-theme') === 'midnight';
+    // the full screen view is always a night sky, whatever theme the page uses
+    const isDark = () => imm.open || html.getAttribute('data-theme') === 'midnight';
 
     function setPalette(key, dur) {
       const dark = isDark();
@@ -203,16 +273,35 @@
       }
       const b = S.b;
       const running = S.mode === 'run';
+      const full = imm.open;
+      ctx = full ? imm.ctx : inlineCtx;
 
       // core disc + lotus follow the breath
-      const intro = S.intro;
+      const intro = full ? S.immIntro : S.intro;
       const coreS = (0.96 + 0.22 * b) * (0.72 + 0.28 * intro);
-      setCoreScale(coreS);
-      setCoreOpacity(Math.min(1, intro * 1.6));
-      if (setLotusScale) setLotusScale(0.94 + 0.2 * b);
+      if (full) {
+        setImmCoreScale(coreS);
+        setImmCoreOpacity(Math.min(1, intro * 1.6));
+        if (setImmLotusScale) setImmLotusScale(0.94 + 0.2 * b);
+      } else {
+        setCoreScale(coreS);
+        setCoreOpacity(Math.min(1, intro * 1.6));
+        if (setLotusScale) setLotusScale(0.94 + 0.2 * b);
+      }
 
-      ctx.clearRect(0, 0, SIZE, SIZE);
-      if (intro <= 0.01) return;
+      if (full) {
+        ctx.setTransform(imm.dpr, 0, 0, imm.dpr, 0, 0);
+        ctx.clearRect(0, 0, imm.w, imm.h);
+        if (intro <= 0.01) return;
+        drawAmbience(time, b, intro);
+        ctx.save();
+        ctx.translate(imm.w / 2, imm.h * 0.42);
+        ctx.scale(imm.k, imm.k);
+        ctx.translate(-C, -C);
+      } else {
+        ctx.clearRect(0, 0, SIZE, SIZE);
+        if (intro <= 0.01) return;
+      }
       ctx.save();
       const sc = 0.84 + 0.16 * intro;
       ctx.translate(C, C); ctx.scale(sc, sc); ctx.translate(-C, -C);
@@ -279,18 +368,31 @@
         ctx.restore();
       }
 
-      // 4. ripples: gather inward on the inhale, flow outward on the exhale
+      // 4. ripples: soft gradient bands that fade in, travel and fade out. They gather
+      // inward on the inhale and flow outward on the exhale.
+      const rmax = full ? Math.max(268, Math.hypot(imm.w, imm.h * 1.16) / 2 / imm.k) : 268;
+      const life = 2.8 * Math.min(2.2, rmax / 268);
       for (let i = ripples.length - 1; i >= 0; i--) {
         const rp = ripples[i];
         const age = now - rp.t0;
         if (age < 0) continue;
-        const k = age / 2.8;
+        const k = age / life;
         if (k >= 1) { ripples.splice(i, 1); continue; }
         const e = 1 - Math.pow(1 - k, 3);
-        const rad = rp.dir > 0 ? 96 + (268 - 96) * e : 268 - (268 - 100) * e;
-        ctx.strokeStyle = col(rp.dir > 0 ? 1 : 0, 0.5 * Math.pow(1 - k, 1.4));
-        ctx.lineWidth = 1.6 * (1 - k) + 0.4;
-        ctx.beginPath(); ctx.arc(C, C, rad, 0, TAU); ctx.stroke();
+        const rad = rp.dir > 0 ? 96 + (rmax - 96) * e : rmax - (rmax - 100) * e;
+        // fade in over the first fifth, then ease out; larger rings are dimmer
+        const env = Math.min(1, k / 0.2) * Math.pow(1 - k, 1.3) * (1 - 0.35 * e);
+        const peak = (dark ? 0.34 : 0.26) * env;
+        const half = (full ? 26 : 16) + (full ? 54 : 30) * k;
+        const inner = Math.max(1, rad - half);
+        const outer = rad + half;
+        const g = ctx.createRadialGradient(C, C, inner, C, C, outer);
+        g.addColorStop(0, col(0, 0));
+        g.addColorStop(0.45, col(0, peak * 0.7));
+        g.addColorStop(0.62, col(1, peak));
+        g.addColorStop(1, col(1, 0));
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(C, C, outer, 0, TAU); ctx.fill();
       }
 
       // 5. progress ring: ticks + comet head + phase markers
@@ -394,10 +496,40 @@
       }
 
       ctx.restore();
+      if (full) ctx.restore();
     }
 
-    // draw only while the stage is on screen
-    const tick = (time) => { if (visible) render(time); };
+    // stars and large drifting lights, drawn in screen space behind the scene
+    function drawAmbience(time, b, intro) {
+      const t = reduce ? 0 : time;
+      const m = Math.max(imm.w, imm.h);
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.globalAlpha = intro;
+      for (let i = 0; i < lights.length; i++) {
+        const o = lights[i];
+        const x = (o.x + Math.sin(t * 0.05 + o.ph) * 0.05) * imm.w;
+        const y = (o.y + Math.cos(t * 0.04 + o.ph) * 0.04) * imm.h;
+        const R = o.s * m * (0.9 + 0.2 * b);
+        const g = ctx.createRadialGradient(x, y, 0, x, y, R);
+        g.addColorStop(0, col(o.c, 0.17));
+        g.addColorStop(1, col(o.c, 0));
+        ctx.fillStyle = g;
+        ctx.fillRect(x - R, y - R, R * 2, R * 2);
+      }
+      for (let i = 0; i < stars.length; i++) {
+        const st = stars[i];
+        const y = (((st.y - t * st.sp) % 1) + 1) % 1;
+        const a = 0.22 + 0.55 * (0.5 + 0.5 * Math.sin(t * 1.6 + st.tw));
+        ctx.fillStyle = 'rgba(255,255,255,' + a + ')';
+        ctx.beginPath();
+        ctx.arc(st.x * imm.w, y * imm.h, st.r, 0, TAU);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    // draw only while the stage (or the full screen view) is on screen
+    const tick = (time) => { if (visible || imm.open) render(time); };
     gsap.ticker.add(tick);
     if (window.ScrollTrigger) {
       ScrollTrigger.create({
@@ -418,10 +550,109 @@
     }
 
     // -----------------------------------------------------------------------
+    // Sound: the same chimes as the HealMent app. A soft chime marks each phase
+    // (432 Hz inhale, 528 Hz hold, 396 Hz exhale, silent rest). Nothing else plays.
+    // Web Audio; the three tiny files are fetched only when needed.
+    // -----------------------------------------------------------------------
+    const SOUND_KEY = 'healment_breath_sound';
+    const sound = { on: true, ac: null, master: null, buf: {}, loading: null, offT: null };
+    try { sound.on = localStorage.getItem(SOUND_KEY) !== 'off'; } catch (e) { /* private mode */ }
+    const AudioCtor = window.AudioContext || window.webkitAudioContext;
+    const CHIME_FOR_PHASE = ['c432', 'c528', 'c396', null];
+
+    function syncSoundUI() {
+      immSound.setAttribute('aria-checked', sound.on ? 'true' : 'false');
+      immSound.classList.toggle('is-off', !sound.on);
+    }
+    syncSoundUI();
+    if (!AudioCtor) immSound.hidden = true;
+
+    function audioCtx() {
+      if (!AudioCtor) return null;
+      if (!sound.ac) {
+        sound.ac = new AudioCtor();
+        sound.master = sound.ac.createGain();
+        sound.master.gain.value = 0;
+        sound.master.connect(sound.ac.destination);
+      }
+      return sound.ac;
+    }
+
+    function loadSounds() {
+      if (sound.loading) return sound.loading;
+      const ac = audioCtx();
+      if (!ac) return Promise.resolve();
+      const files = { c432: 'chime_432.mp3', c528: 'chime_528.mp3', c396: 'chime_396.mp3' };
+      sound.loading = Promise.all(Object.keys(files).map((k) =>
+        fetch('assets/audio/' + files[k])
+          .then((r) => r.arrayBuffer())
+          .then((ab) => new Promise((res, rej) => ac.decodeAudioData(ab, res, rej)))
+          .then((buf) => { sound.buf[k] = buf; })
+          .catch(() => {})
+      ));
+      return sound.loading;
+    }
+
+    function fadeMaster(to, tc) {
+      if (!sound.ac) return;
+      sound.master.gain.setTargetAtTime(to, sound.ac.currentTime, tc);
+    }
+
+    // browsers only allow audio after a tap or click, so this is called from one
+    function unlockSound() {
+      const ac = audioCtx();
+      if (ac && ac.state === 'suspended') ac.resume().catch(() => {});
+      loadSounds();
+    }
+
+    function soundUp() {
+      if (!sound.on || !AudioCtor) return;
+      clearTimeout(sound.offT);
+      unlockSound();
+      loadSounds().then(() => {
+        if (imm.open && !imm.closing && sound.on) fadeMaster(1, 0.2);
+      });
+    }
+
+    function soundDown() {
+      if (!sound.ac) return;
+      fadeMaster(0, 0.35);
+      clearTimeout(sound.offT);
+      sound.offT = setTimeout(() => {
+        if (!imm.open || imm.closing) { if (sound.ac && sound.ac.state === 'running') sound.ac.suspend().catch(() => {}); }
+      }, 1200);
+    }
+
+    function playChime(key) {
+      if (!key || !sound.on || !sound.ac || sound.ac.state !== 'running' || !sound.buf[key]) return;
+      const src = sound.ac.createBufferSource();
+      src.buffer = sound.buf[key];
+      const g = sound.ac.createGain();
+      g.gain.value = 0.45;
+      src.connect(g); g.connect(sound.master);
+      src.start();
+    }
+
+    function setSound(on) {
+      sound.on = on;
+      try { localStorage.setItem(SOUND_KEY, on ? 'on' : 'off'); } catch (e) { /* private mode */ }
+      syncSoundUI();
+      if (!imm.open || imm.closing) return;
+      if (on) soundUp(); else soundDown();
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (!sound.ac) return;
+      if (document.hidden) sound.ac.suspend().catch(() => {});
+      else if (imm.open && sound.on) sound.ac.resume().catch(() => {});
+    });
+
+    // -----------------------------------------------------------------------
     // Session control
     // -----------------------------------------------------------------------
     function setDot(idx) {
       dots.forEach((d) => d.classList.toggle('active', parseInt(d.dataset.step, 10) === idx));
+      immDots.forEach((d, i) => d.classList.toggle('active', i === idx));
     }
 
     const LABELS = ['Inhale Slowly', 'Hold Gently', 'Exhale & Release', 'Rest in Stillness'];
@@ -430,18 +661,26 @@
       S.phase = idx;
       setDot(idx);
       if (phaseEl) phaseEl.textContent = LABELS[idx];
+      immPhase.textContent = LABELS[idx];
+      immEl.style.setProperty('--phase-accent', ACCENT.d[idx]);
       pavilion.style.setProperty('--phase-accent', ACCENT[isDark() ? 'd' : 'l'][idx]);
       setPalette(idx, Math.min(1.4, secs * 0.6));
+      playChime(CHIME_FOR_PHASE[idx]);
       if (idx === 0) { spawnRipple(-1, 0); spawnRipple(-1, 0.28); }
       if (idx === 2) { spawnRipple(1, 0); spawnRipple(1, 0.28); }
       if (countTween) countTween.kill();
       const o = { t: secs };
       if (countEl) countEl.textContent = secs + 's remaining';
+      immCount.textContent = secs + 's remaining';
       countTween = gsap.to(o, {
         t: 0,
         duration: secs,
         ease: 'none',
-        onUpdate: () => { if (countEl) countEl.textContent = Math.max(1, Math.ceil(o.t)) + 's remaining'; }
+        onUpdate: () => {
+          const txt = Math.max(1, Math.ceil(o.t)) + 's remaining';
+          if (countEl) countEl.textContent = txt;
+          immCount.textContent = txt;
+        }
       });
     }
 
@@ -449,8 +688,11 @@
       S.cycles++;
       burst();
       spawnRipple(1, 0.1);
+      const label = S.cycles === 1 ? '1 calm breath' : S.cycles + ' calm breaths';
+      immCycles.textContent = label;
+      immCycles.classList.add('show');
       if (cyclesEl) {
-        cyclesEl.textContent = S.cycles === 1 ? '1 calm breath' : S.cycles + ' calm breaths';
+        cyclesEl.textContent = label;
         cyclesEl.classList.add('show');
       }
     }
@@ -479,6 +721,11 @@
       if (countTween) countTween.kill();
       S.cycles = 0;
       if (cyclesEl) { cyclesEl.textContent = ''; cyclesEl.classList.remove('show'); }
+      immCycles.textContent = '';
+      immCycles.classList.remove('show');
+      immPhase.textContent = 'Get comfortable';
+      immCount.textContent = '';
+      openImm();
       S.mode = 'lead';
       if (btnLabel) btnLabel.textContent = 'Pause Breathing Session';
       if (btn) btn.setAttribute('aria-pressed', 'true');
@@ -499,7 +746,101 @@
       if (phaseEl) phaseEl.textContent = 'Ready to Breathe';
       if (countEl) countEl.textContent = 'Select a rhythm and press begin';
       if (cyclesEl) { cyclesEl.textContent = ''; cyclesEl.classList.remove('show'); }
+      closeImm();
     }
+
+    // -----------------------------------------------------------------------
+    // Full screen open / close
+    // -----------------------------------------------------------------------
+    function wake() {
+      immEl.classList.remove('calm');
+      clearTimeout(imm.calmT);
+      imm.calmT = setTimeout(() => immEl.classList.add('calm'), 4200);
+    }
+
+    function onKey(e) {
+      if (!imm.open || imm.closing) return;
+      wake();
+      if (e.key === 'Escape') { e.preventDefault(); stop(); return; }
+      if ((e.key === 'm' || e.key === 'M') && !immSound.hidden) { setSound(!sound.on); return; }
+      if (e.key === 'Tab') {
+        const items = [immClose, immSound, immEnd].filter((el) => !el.hidden);
+        const i = items.indexOf(document.activeElement);
+        e.preventDefault();
+        items[(i + (e.shiftKey ? -1 : 1) + items.length) % items.length].focus();
+      }
+    }
+
+    function openImm() {
+      clearTimeout(imm.closeT);
+      imm.closing = false;
+      if (imm.open) { wake(); return; }
+      imm.prevFocus = document.activeElement;
+      // a fresh copy of the lotus icon for the core
+      immCore.innerHTML = '';
+      if (lotus) {
+        const lc = lotus.cloneNode(true);
+        lc.removeAttribute('id');
+        immCore.appendChild(lc);
+        setImmLotusScale = gsap.quickSetter(lc, 'scale');
+      }
+      sizeImm();
+      imm.open = true;
+      S.immIntro = 0;
+      immEl.hidden = false;
+      void immEl.offsetWidth;
+      immEl.classList.add('open');
+      html.classList.add('breath-lock');
+      if (window.__lenis && window.__lenis.stop) window.__lenis.stop();
+      gsap.to(S, { immIntro: 1, duration: reduce ? 0.01 : 2.6, ease: 'expo.out', overwrite: true });
+      wake();
+      soundUp();
+      setTimeout(() => immClose.focus({ preventScroll: true }), 80);
+      document.addEventListener('keydown', onKey);
+      window.addEventListener('resize', sizeImm);
+      // real browser full screen where it is supported (desktop); the overlay already fills the page elsewhere
+      if (!coarse && immEl.requestFullscreen) {
+        immEl.requestFullscreen({ navigationUI: 'hide' }).then(() => { imm.fs = true; }).catch(() => {});
+      }
+    }
+
+    function closeImm() {
+      if (!imm.open || imm.closing) return;
+      imm.closing = true;
+      clearTimeout(imm.calmT);
+      soundDown();
+      immEl.classList.remove('open', 'calm');
+      gsap.to(S, { immIntro: 0, duration: reduce ? 0.01 : 0.9, ease: 'sine.in', overwrite: true });
+      if (imm.fs && document.fullscreenElement) { imm.fs = false; document.exitFullscreen().catch(() => {}); }
+      imm.fs = false;
+      document.removeEventListener('keydown', onKey);
+      window.removeEventListener('resize', sizeImm);
+      imm.closeT = setTimeout(() => {
+        imm.open = false;
+        imm.closing = false;
+        immEl.hidden = true;
+        html.classList.remove('breath-lock');
+        if (window.__lenis && window.__lenis.start) window.__lenis.start();
+        if (imm.prevFocus && imm.prevFocus.focus) imm.prevFocus.focus({ preventScroll: true });
+      }, reduce ? 50 : 950);
+    }
+
+    immEl.addEventListener('pointermove', wake);
+    immEl.addEventListener('pointerdown', wake);
+    immEl.addEventListener('wheel', (e) => e.preventDefault(), { passive: false });
+    immEl.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
+    immClose.addEventListener('click', () => stop());
+    immEnd.addEventListener('click', () => stop());
+    immSound.addEventListener('click', () => setSound(!sound.on));
+    // start fetching the small sound files as soon as the visitor shows interest in Begin
+    if (btn) {
+      btn.addEventListener('pointerenter', () => { if (sound.on) loadSounds(); }, { once: true });
+      btn.addEventListener('focus', () => { if (sound.on) loadSounds(); }, { once: true });
+    }
+    document.addEventListener('fullscreenchange', () => {
+      // the visitor left browser full screen (for example with Esc): end the session too
+      if (!document.fullscreenElement && imm.fs && imm.open && !imm.closing) { imm.fs = false; stop(); }
+    });
 
     const isActive = () => S.mode !== 'idle';
 
@@ -516,6 +857,6 @@
     });
 
     window.MHA = window.MHA || {};
-    window.MHA.breath = { start: start, stop: stop, isActive: isActive };
+    window.MHA.breath = { start: start, stop: stop, isActive: isActive, unlock: unlockSound };
   }
 })();

@@ -213,10 +213,44 @@
     document.dispatchEvent(new CustomEvent('atmosphere:change', { detail: { theme: themeKey } }));
   }
 
+  // Scenic art per mood. The new mood's pictures are fetched and decoded before the swap,
+  // so the page never shows an empty frame while a background loads.
+  const THEME_ART = {
+    dawn: ['assets/backgrounds/lake-day.svg', 'assets/backgrounds/valley-day.svg'],
+    forest: ['assets/backgrounds/forest-day.svg', 'assets/backgrounds/valley-day.svg'],
+    dusk: ['assets/backgrounds/lake-sunset.svg', 'assets/backgrounds/valley-sunset.svg'],
+    midnight: ['assets/backgrounds/lake-night.svg', 'assets/backgrounds/valley-night.svg']
+  };
+  const artReady = {};
+  function decodeImage(src) {
+    if (!artReady[src]) {
+      artReady[src] = new Promise((resolve) => {
+        const img = new Image();
+        img.decoding = 'async';
+        img.onload = () => (img.decode ? img.decode().catch(() => {}) : Promise.resolve()).then(resolve);
+        img.onerror = resolve;
+        img.src = src;
+      });
+    }
+    return artReady[src];
+  }
+  function prepareThemeArt(themeKey, maxWait) {
+    const list = THEME_ART[themeKey] || [];
+    return Promise.race([
+      Promise.all(list.map(decodeImage)),
+      new Promise((resolve) => setTimeout(resolve, maxWait || 900))
+    ]);
+  }
+
   // Cinematic "ink bloom" theme switch: the new atmosphere expands as a circle
   // from whatever was clicked, using the View Transitions API (graceful fallback).
   let atmoSwitching = false;
   function switchAtmosphere(themeKey, originEl) {
+    const html = document.documentElement;
+    if (html.getAttribute('data-theme') === themeKey) return;
+    prepareThemeArt(themeKey).then(() => runSwitch(themeKey, originEl));
+  }
+  function runSwitch(themeKey, originEl) {
     const html = document.documentElement;
     if (html.getAttribute('data-theme') === themeKey) return;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -250,6 +284,9 @@
   // The chosen mood is remembered and used by every page of the site.
   const THEME_KEY = 'healment_atmosphere';
   document.querySelectorAll('.atmo-btn').forEach((btn) => {
+    const warm = () => prepareThemeArt(btn.dataset.setTheme, 4000);
+    btn.addEventListener('pointerenter', warm, { passive: true });
+    btn.addEventListener('focus', warm);
     btn.addEventListener('click', () => {
       try { localStorage.setItem(THEME_KEY, btn.dataset.setTheme); } catch (e) { /* private mode */ }
       switchAtmosphere(btn.dataset.setTheme, btn);
@@ -552,6 +589,7 @@
   const heroBreathTrigger = document.getElementById('heroBreathTrigger');
   if (heroBreathTrigger) {
     heroBreathTrigger.addEventListener('click', () => {
+      if (window.MHA && window.MHA.breath && window.MHA.breath.unlock) window.MHA.breath.unlock();
       const target = document.getElementById('breathe');
       if (target) {
         const begin = () => {
@@ -792,7 +830,11 @@
   // Finale scenic valley: only fetched when the visitor is within about two screens of it
   const finaleScene = document.querySelector('.finale-scenic');
   if (finaleScene) {
-    const showScene = () => finaleScene.classList.add('is-loaded');
+    // reveal only after the picture is decoded, so it fades in instead of popping in
+    const showScene = () => {
+      const t = document.documentElement.getAttribute('data-theme') || 'dawn';
+      prepareThemeArt(t, 2500).then(() => finaleScene.classList.add('is-loaded'));
+    };
     if ('IntersectionObserver' in window) {
       const sceneIO = new IntersectionObserver((entries) => {
         if (entries.some((e) => e.isIntersecting)) { showScene(); sceneIO.disconnect(); }
