@@ -2427,7 +2427,7 @@ html:not([data-theme="midnight"]) .stage-floor {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url('assets/backgrounds/lake-night.webp');
+  background-image: url('assets/backgrounds/lake-night.svg');
   background-size: cover;
   background-position: center 62%;
   opacity: 0.36;
@@ -2445,22 +2445,22 @@ html:not([data-theme="midnight"]) .stage-floor {
 }
 
 html[data-theme="dawn"] .hero-scenic-bg {
-  background-image: url('assets/backgrounds/lake-day.webp');
+  background-image: url('assets/backgrounds/lake-day.svg');
   opacity: 0.28;
 }
 
 html[data-theme="forest"] .hero-scenic-bg {
-  background-image: url('assets/backgrounds/forest-day.webp');
+  background-image: url('assets/backgrounds/forest-day.svg');
   opacity: 0.24;
 }
 
 html[data-theme="dusk"] .hero-scenic-bg {
-  background-image: url('assets/backgrounds/lake-sunset.webp');
+  background-image: url('assets/backgrounds/lake-sunset.svg');
   opacity: 0.3;
 }
 
 html[data-theme="midnight"] .hero-scenic-bg {
-  background-image: url('assets/backgrounds/lake-night.webp');
+  background-image: url('assets/backgrounds/lake-night.svg');
   opacity: 0.42;
 }
 
@@ -2470,7 +2470,7 @@ html[data-theme="midnight"] .hero-scenic-bg {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url('assets/backgrounds/hills-night.webp');
+  background-image: url('assets/backgrounds/hills-night.svg');
   background-size: cover;
   background-position: center 68%;
   opacity: 0.34;
@@ -2488,12 +2488,12 @@ html[data-theme="midnight"] .hero-scenic-bg {
 html[data-theme="dawn"] .cta-scenic-bg,
 html[data-theme="dusk"] .cta-scenic-bg,
 html[data-theme="forest"] .cta-scenic-bg {
-  background-image: url('assets/backgrounds/hills-sunset.webp');
+  background-image: url('assets/backgrounds/hills-sunset.svg');
   opacity: 0.24;
 }
 
 html[data-theme="midnight"] .cta-scenic-bg {
-  background-image: url('assets/backgrounds/hills-night.webp');
+  background-image: url('assets/backgrounds/hills-night.svg');
   opacity: 0.38;
 }
 
