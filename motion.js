@@ -268,8 +268,16 @@
     depthShells.forEach((s) => {
       scrollTl.to(s.shell, { yPercent: -s.depth * 560, ease: 'none' }, 0);
     });
+    // The copy drifts up with the scroll but stays fully readable for the first third of the
+    // hero, then fades; it never looks washed out while it is still mostly on screen.
     scrollTl
-      .to('.hero-copy', { yPercent: -26, opacity: 0, ease: 'power1.in' }, 0);
+      .to('.hero-copy', { yPercent: -26, ease: 'power1.in', duration: 1 }, 0)
+      .to('.hero-copy', { opacity: 0, ease: 'power1.in', duration: 0.5 }, 0.4);
+
+    // Coming back from another page or the back button: re-sync scroll-linked effects
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted) { ScrollTrigger.refresh(); ScrollTrigger.update(); }
+    });
   }
 
   // ---------------------------------------------------------------------------
