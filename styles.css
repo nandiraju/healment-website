@@ -1793,52 +1793,141 @@ html:not([data-theme="midnight"]) .stage-floor {
 }
 
 /* ==========================================================================
-   THE EMOTIONAL ATLAS: DUAL-ROW IRIDESCENT MARQUEE
+   THE EMOTIONAL ATLAS: 3D PERSPECTIVE GRID (atlas.js)
+   The cards are only moved in depth (never turned edge-on) and carry no blur, mask or clip,
+   so clicks and touch scrolling keep working inside the 3D space.
    ========================================================================== */
 .atlas-section {
   overflow: hidden;
 }
 
-.marquee-wrapper {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+.atlas-stage {
+  --tw: 150px;
+  position: relative;
+  height: clamp(460px, 62vh, 580px);
+  margin-top: -8px;
+  opacity: 0;
+  transition: opacity 0.9s ease;
 }
 
-.marquee-track {
+.atlas-stage.is-ready { opacity: 1; }
+
+/* depth backdrop: a glow at the horizon where the rows converge, and a sheen on the floor */
+.atlas-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 46% 26% at 50% 22%, color-mix(in srgb, var(--accent-solid) 14%, transparent) 0%, transparent 72%),
+    radial-gradient(ellipse 78% 34% at 50% 76%, color-mix(in srgb, var(--accent-solid) 24%, transparent) 0%, color-mix(in srgb, var(--accent-solid) 7%, transparent) 46%, transparent 76%);
+}
+
+/* midnight: a cool lit floor, so the reflections have something to shine on */
+html[data-theme="midnight"] .atlas-stage::before {
+  background:
+    radial-gradient(ellipse 50% 28% at 50% 22%, rgba(120, 140, 255, 0.16) 0%, transparent 72%),
+    radial-gradient(ellipse 80% 30% at 50% 74%, rgba(130, 148, 255, 0.3) 0%, rgba(110, 90, 200, 0.12) 46%, transparent 76%),
+    radial-gradient(ellipse 52% 5% at 50% 66%, rgba(190, 205, 255, 0.28) 0%, transparent 100%);
+}
+
+.atlas-viewport {
+  position: absolute;
+  inset: 0;
+  perspective: 780px;
+  perspective-origin: 50% -12%;
   display: flex;
-  gap: 18px;
-  width: max-content;
-  will-change: transform;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.atlas-world {
+  position: relative;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.atlas-tile {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--tw);
+  margin-left: calc(var(--tw) / -2);
+  margin-top: calc(var(--tw) * -0.45);
+  cursor: pointer;
+  pointer-events: auto;
+  will-change: transform, opacity;
+}
+
+.atlas-stage {
+  /* card finish, light moods */
+  --ac-top: rgba(255, 255, 255, 0.97);
+  --ac-base: color-mix(in srgb, var(--accent-solid) 9%, var(--surface-glass-strong));
+  --ac-border: var(--border-glass);
+  --ac-rim: rgba(255, 255, 255, 0.95);
+  --ac-glow: color-mix(in srgb, var(--accent-solid) 30%, transparent);
+  --ac-drop: rgba(56, 38, 68, 0.32);
+  --ac-gloss: rgba(255, 255, 255, 0.6);
+  --ac-reflect: rgba(255, 255, 255, 0.5);
+}
+
+/* card finish, midnight: dark smoked glass with a cool rim light */
+html[data-theme="midnight"] .atlas-stage {
+  --ac-top: rgba(104, 120, 196, 0.34);
+  --ac-base: rgba(16, 18, 42, 0.94);
+  --ac-border: rgba(176, 190, 255, 0.3);
+  --ac-rim: rgba(214, 222, 255, 0.5);
+  --ac-glow: rgba(120, 140, 255, 0.16);
+  --ac-drop: rgba(0, 0, 0, 0.7);
+  --ac-gloss: rgba(210, 220, 255, 0.2);
+  --ac-reflect: rgba(255, 255, 255, 0.62);
 }
 
 .atlas-medallion {
-  flex: 0 0 auto;
-  width: 158px;
-  padding: 18px 14px 16px;
-  border-radius: var(--radius-lg);
-  background: var(--surface-glass);
-  backdrop-filter: blur(16px);
-  border: 1px solid var(--border-glass);
+  position: relative;
+  width: 100%;
+  padding: calc(var(--tw) * 0.12) 8px calc(var(--tw) * 0.12);
+  border-radius: calc(var(--tw) * 0.2);
+  /* a lit top edge fading to a faintly tinted base gives each card its own depth */
+  background: linear-gradient(170deg, var(--ac-top) 0%, var(--surface-glass-strong) 42%, var(--ac-base) 100%);
+  border: 1.5px solid var(--ac-border);
+  box-shadow:
+    inset 0 1px 0 var(--ac-rim),
+    inset 0 -10px 20px -12px var(--ac-glow),
+    0 18px 30px -12px var(--ac-drop);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease, box-shadow 0.3s ease;
+  gap: calc(var(--tw) * 0.06);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  /* glossy floor reflection, strongest right under the card (Chrome, Safari, Edge; absent elsewhere) */
+  -webkit-box-reflect: below 8px linear-gradient(to bottom, transparent 28%, var(--ac-reflect));
 }
 
-.atlas-medallion:hover {
-  transform: translateY(-6px) scale(1.05);
-  background: var(--surface-glass-strong);
-  box-shadow: var(--shadow-card);
+/* diagonal gloss streak across the glass (no clipping needed: it follows the card's rounded corners) */
+.atlas-medallion::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(118deg, var(--ac-gloss) 0%, transparent 38%, transparent 100%);
+  opacity: 0.55;
+}
+
+.atlas-tile:hover .atlas-medallion {
+  border-color: var(--accent-solid);
+  box-shadow: var(--shadow-card), 0 0 0 3px color-mix(in srgb, var(--accent-solid) 18%, transparent);
 }
 
 .atlas-medallion .art-svg {
-  width: 68px;
-  height: 68px;
-  filter: url(#svg-glow);
+  width: calc(var(--tw) * 0.5);
+  height: calc(var(--tw) * 0.5);
+  filter: none;
+  pointer-events: none;
 }
 
 .atlas-medallion .svg-stroke {
@@ -1847,8 +1936,79 @@ html:not([data-theme="midnight"]) .stage-floor {
 
 .atlas-word {
   font-family: var(--font-serif);
-  font-size: 1.18rem;
+  font-size: calc(var(--tw) * 0.125);
+  line-height: 1.2;
   color: var(--ink-primary);
+  pointer-events: none;
+}
+
+.atlas-hud {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+  z-index: 2;
+  padding: 0 clamp(16px, 4vw, 40px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  pointer-events: none;
+}
+
+.atlas-dir {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--border-glass);
+  background: var(--surface-glass-strong);
+  pointer-events: auto;
+}
+
+.atlas-dir-btn {
+  border: 0;
+  background: transparent;
+  color: var(--ink-secondary);
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0 14px;
+  height: 32px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.atlas-dir-btn:hover { color: var(--ink-primary); }
+.atlas-dir-btn.is-active { background: var(--accent-grad); color: #fff; }
+.atlas-dir-btn:focus-visible { outline: 2px solid var(--accent-solid); outline-offset: 2px; }
+
+.atlas-toggle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border-glass);
+  background: var(--surface-glass-strong);
+  color: var(--ink-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.atlas-toggle svg { width: 15px; height: 15px; }
+.atlas-toggle .atlas-ico-play { display: none; }
+.atlas-toggle.is-paused .atlas-ico-play { display: block; }
+.atlas-toggle.is-paused .atlas-ico-pause { display: none; }
+.atlas-toggle:hover { border-color: var(--accent-solid); transform: scale(1.06); }
+.atlas-toggle:focus-visible { outline: 2px solid var(--accent-solid); outline-offset: 2px; }
+
+@media (max-width: 720px) {
+  .atlas-stage { height: clamp(340px, 50vh, 420px); }
 }
 
 /* ==========================================================================

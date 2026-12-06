@@ -10,7 +10,7 @@
    8.  Editorial text: masked line reveals, gradient-safe word splits, scrambled kickers
    9.  Breathing sanctuary: card entrance (the scene itself lives in breath.js)
    10. Bento worlds: 3D card entrances + hover tilt
-   12. Emotional atlas: scroll-velocity marquee
+   12. (Emotional atlas now lives in atlas.js)
    Performance: ambient loops pause off screen; no scrubbed effects on
    backdrop-filter surfaces; no per-mousemove paint effects.
    13. Stories, metrics, finale horizon, footer
@@ -205,7 +205,7 @@
 
   [
     buildHeroIntro, buildHeroDepth, buildNav, buildBirds, buildEditorialText,
-    buildBreathing, buildBento, buildMarquee, buildStoriesAndMetrics, buildFinale
+    buildBreathing, buildBento, buildStoriesAndMetrics, buildFinale
   ].forEach((step) => {
     try {
       step();
@@ -578,43 +578,6 @@
           drawIn(card._shapes, { duration: 2, stagger: 0.03, delay: 0.35 + i * 0.14 });
         });
       }
-    });
-  }
-
-  // ---------------------------------------------------------------------------
-  // 12. EMOTIONAL ATLAS: scroll-velocity marquee
-  // ---------------------------------------------------------------------------
-  function buildMarquee() {
-    const tweens = MHA.marquees || [];
-    const wrapper = document.querySelector('.marquee-wrapper');
-    if (!tweens.length || !wrapper) return;
-
-    let base = 1;
-    let baseTarget = 1;
-    let active = false;
-
-    ScrollTrigger.create({
-      trigger: '.atlas-section',
-      start: 'top bottom',
-      end: 'bottom top',
-      onToggle: (self) => (active = self.isActive)
-    });
-
-    wrapper.addEventListener('pointerenter', () => (baseTarget = 0.15));
-    wrapper.addEventListener('pointerleave', () => (baseTarget = 1));
-
-    gsap.ticker.add(() => {
-      if (!active) return;
-      base += (baseTarget - base) * 0.06;
-      tweens.forEach((t) => t.timeScale(base));
-    });
-
-    gsap.from('.marquee-wrapper', {
-      opacity: 0,
-      y: 60,
-      duration: 1.4,
-      ease: 'expo.out',
-      scrollTrigger: { trigger: '.marquee-wrapper', start: 'top 92%', once: true }
     });
   }
 

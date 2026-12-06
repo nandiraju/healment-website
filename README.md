@@ -15,7 +15,7 @@ Static site (no build step, hosted on GitHub Pages). Open `index.html` through a
 | `404.html` | Shown when a page is not found |
 
 Every page loads the same `styles.css` (colours, fonts, header, footer, buttons). The home page adds `motion.css`,
-`app.js`, `motion.js` and `breath.js` (the interactive breathing scene). The secondary pages add only `pages.css` (page body styles) and `pages.js` (the colour
+`app.js`, `motion.js`, `breath.js` (the interactive breathing scene) and `atlas.js` (the 3D Emotional Atlas). The secondary pages add only `pages.css` (page body styles) and `pages.js` (the colour
 mood switcher). `404.html` uses root-relative paths because it can be served from any address.
 
 The visitor's chosen colour mood (Dawn, Forest, Dusk or Midnight) is saved in the browser under `healment_atmosphere`

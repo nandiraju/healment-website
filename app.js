@@ -104,59 +104,7 @@
     return shapes;
   }
 
-  // -------------------------------------------------------------------------
-  // 2. BUILD DUAL-ROW IRIDESCENT EMOTIONAL ATLAS MARQUEE
-  // -------------------------------------------------------------------------
-  const atlasRow1 = [
-    { art: 'bloom', word: 'Stillness', grad: 'grad-dawn' },
-    { art: 97, word: 'Elevation', grad: 'grad-gold' },
-    { art: 16, word: 'Rest', grad: 'grad-midnight' },
-    { art: 32, word: 'Lightness', grad: 'grad-iridescent' },
-    { art: 46, word: 'Hope', grad: 'grad-dawn' },
-    { art: 80, word: 'Flow', grad: 'grad-sky' },
-    { art: 38, word: 'Sanctuary', grad: 'grad-forest' },
-    { art: 20, word: 'Wonder', grad: 'grad-midnight' },
-    { art: 60, word: 'Pause', grad: 'grad-forest' },
-    { art: 31, word: 'Release', grad: 'grad-sky' },
-    { art: 25, word: 'Clarity', grad: 'grad-gold' },
-    { art: 76, word: 'Bloom', grad: 'grad-iridescent' }
-  ];
-
-  const atlasRow2 = [
-    { art: 19, word: 'Wish', grad: 'grad-midnight' },
-    { art: 56, word: 'Grounded', grad: 'grad-forest' },
-    { art: 1, word: 'Softness', grad: 'grad-sky' },
-    { art: 99, word: 'Perspective', grad: 'grad-dusk' },
-    { art: 6, word: 'Infinite', grad: 'grad-midnight' },
-    { art: 29, word: 'Freedom', grad: 'grad-dawn' },
-    { art: 84, word: 'Rooted', grad: 'grad-forest' },
-    { art: 7, word: 'Dreaming', grad: 'grad-iridescent' },
-    { art: 51, word: 'Momentum', grad: 'grad-gold' },
-    { art: 35, word: 'Renewal', grad: 'grad-dawn' },
-    { art: 96, word: 'Breeze', grad: 'grad-sky' },
-    { art: 89, word: 'Kindness', grad: 'grad-dusk' }
-  ];
-
-  function populateMarquee(containerId, items) {
-    const track = document.getElementById(containerId);
-    if (!track) return;
-    // Duplicate list twice for seamless GSAP infinite loop
-    const combined = [...items, ...items];
-    track.innerHTML = combined
-      .map(
-        (item) => `
-        <div class="atlas-medallion">
-          <svg class="art-svg" data-art="${item.art}" data-grad="${item.grad}" viewBox="0 0 256 256"></svg>
-          <span class="atlas-word">${item.word}</span>
-        </div>
-      `
-      )
-      .join('');
-    hydrateAllSvgs(track);
-  }
-
-  populateMarquee('marqueeRow1', atlasRow1);
-  populateMarquee('marqueeRow2', atlasRow2);
+  // (The Emotional Atlas cards are built by atlas.js)
   hydrateAllSvgs(document);
 
   // -------------------------------------------------------------------------
@@ -560,22 +508,6 @@
     transformOrigin: '50% 100%'
   });
 
-  // Interactive GSAP Stroke-Redraw on Hover for Emotional Atlas Medallions
-  document.querySelectorAll('.atlas-medallion').forEach((card) => {
-    card.addEventListener('mouseenter', () => {
-      const svg = card.querySelector('.art-svg');
-      if (!svg) return;
-      const shapes = prepareStrokeDraw(svg);
-      gsap.to(shapes, {
-        strokeDashoffset: 0,
-        duration: 0.95,
-        stagger: 0.03,
-        ease: 'power2.out',
-        overwrite: true
-      });
-    });
-  });
-
   // -------------------------------------------------------------------------
   // 5. HERO ENTRANCE: SVG LINE-DRAWING + EDITORIAL STAGGER
   // -------------------------------------------------------------------------
@@ -616,6 +548,7 @@
   // -------------------------------------------------------------------------
   // Reveals for .reveal-up / .reveal-card (incl. bento stroke-drawing) are choreographed in motion.js.
   window.MHA.prepareStrokeDraw = prepareStrokeDraw;
+  window.MHA.hydrateAllSvgs = hydrateAllSvgs;
   window.MHA.fitSvgViewBox = fitSvgViewBox;
 
   // -------------------------------------------------------------------------
@@ -779,26 +712,6 @@
       { passive: false }
     );
   }
-
-  // -------------------------------------------------------------------------
-  // 9. INFINITE GSAP DUAL-ROW EMOTIONAL ATLAS MARQUEE
-  // -------------------------------------------------------------------------
-  function animateMarquee(selector, direction = -1, duration = 38) {
-    const el = document.querySelector(selector);
-    if (!el) return null;
-    const tween =
-      direction === -1
-        ? gsap.to(el, { xPercent: -50, duration, repeat: -1, ease: 'none' })
-        : gsap.fromTo(el, { xPercent: -50 }, { xPercent: 0, duration, repeat: -1, ease: 'none' });
-    // Start deep inside the repeat cycle so scroll-velocity can also run it backwards.
-    tween.totalTime(duration * 200);
-    return tween;
-  }
-
-  window.MHA.marquees = [
-    animateMarquee('#marqueeRow1', -1, 95),
-    animateMarquee('#marqueeRow2', 1, 105)
-  ].filter(Boolean);
 
   // -------------------------------------------------------------------------
   // 10. COUNT-UP METRICS & FINALE HORIZON SCROLL PARALLAX
