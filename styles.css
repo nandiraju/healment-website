@@ -685,7 +685,7 @@ html[data-theme="midnight"] .item-moon {
 .phone-frame {
   position: relative;
   z-index: 2;
-  width: 348px;
+  width: 296px;
   aspect-ratio: 9 / 19.5;
   padding: 4px;
   border-radius: 54px;

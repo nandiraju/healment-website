@@ -363,7 +363,6 @@
         }, 0.75)
         .add(() => {
           MHA.phoneSettled = true;
-          gsap.to(phone, { y: -10, duration: 3.6, repeat: -1, yoyo: true, ease: 'sine.inOut' });
         });
     }
 
@@ -397,35 +396,13 @@
       scrollTl.to(s.shell, { yPercent: -s.depth * 560, ease: 'none' }, 0);
     });
     scrollTl
-      .to('.hero-copy', { yPercent: -26, opacity: 0, ease: 'power1.in' }, 0)
-      .to('.hero-device-stage', { yPercent: -14, scale: 0.9, rotation: -4, ease: 'none' }, 0);
+      .to('.hero-copy', { yPercent: -26, opacity: 0, ease: 'power1.in' }, 0);
   }
 
   // ---------------------------------------------------------------------------
-  // 5. PHONE 3D TILT
+  // 5. PHONE 3D TILT (Disabled — hero phone stays fixed and steady)
   // ---------------------------------------------------------------------------
-  function buildPhoneTilt() {
-    const phone = document.getElementById('heroPhone');
-    if (!phone) return;
-    if (!finePointer || !heroSection) return;
-
-    gsap.set(phone, { transformPerspective: 1400 });
-    const rx = gsap.quickTo(phone, 'rotationX', { duration: 1, ease: 'power3.out' });
-    const ry = gsap.quickTo(phone, 'rotationY', { duration: 1, ease: 'power3.out' });
-
-    heroSection.addEventListener('pointermove', (e) => {
-      if (!MHA.phoneSettled) return;
-      const r = phone.getBoundingClientRect();
-      const nx = gsap.utils.clamp(-1, 1, (e.clientX - (r.left + r.width / 2)) / (window.innerWidth / 2));
-      const ny = gsap.utils.clamp(-1, 1, (e.clientY - (r.top + r.height / 2)) / (window.innerHeight / 2));
-      rx(-ny * 12);
-      ry(nx * 16);
-    });
-    heroSection.addEventListener('pointerleave', () => {
-      rx(0);
-      ry(0);
-    });
-  }
+  function buildPhoneTilt() {}
 
   // ---------------------------------------------------------------------------
   // 6. NAVIGATION
