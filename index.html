@@ -1,356 +1,877 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="midnight">
 <head>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KXBGJLKK"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HealMent — A Quieter Sky for Your Mind</title>
+  <meta name="description" content="HealMent is a poetic, science-backed mobile sanctuary for breathwork, inner weather check-ins, mindful journaling, 200+ guided prompts, and restorative sleep." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="HealMent — A Quieter Sky for Your Mind" />
+  <meta property="og:description" content="HealMent turns daily stress into gentle rituals — breathwork, inner-weather check-ins, mindful journaling, and restorative soundscapes." />
+  <meta property="og:image" content="assets/screenshots/ios/01_today_midnight.webp" />
+  <link rel="preload" as="image" href="assets/screenshots/ios/01_today_midnight.webp" type="image/webp" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo-healment.svg" />
 
-  <title>HealMent: Journaling App for Better Mental Health</title>
-  <meta name="description" content="HealMent is a free journaling app for iPhone and Android. 200+ guided prompts, mood tracking and insights to help you process emotions and feel calmer.">
-  <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="canonical" href="https://healment.cend.in/">
-  <meta name="author" content="Srikanth Nandiraju">
-  <meta name="theme-color" content="#fbfaff">
-  <meta name="apple-itunes-app" content="app-id=1658941963">
+  <!-- Editorial & Modern Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Open Graph -->
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="HealMent">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:url" content="https://healment.cend.in/">
-  <meta property="og:title" content="HealMent: Journaling App for Better Mental Health">
-  <meta property="og:description" content="Journal your thoughts, follow guided prompts and see your mood patterns. Free for iPhone and Android.">
-  <meta property="og:image" content="https://healment.cend.in/assets/images/og-image.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="HealMent journaling app shown on an iPhone">
-
-  <!-- Twitter / X -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="HealMent: Journaling App for Better Mental Health">
-  <meta name="twitter:description" content="Journal your thoughts, follow guided prompts and see your mood patterns. Free for iPhone and Android.">
-  <meta name="twitter:image" content="https://healment.cend.in/assets/images/og-image.png">
-  <meta name="twitter:image:alt" content="HealMent journaling app shown on an iPhone">
-
-  <link rel="icon" type="image/svg+xml" href="assets/images/logo-healment.svg">
-  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
-
-  <!-- Pick the saved colour theme before the page paints (no flash) -->
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="motion.css" />
   <script>
-    try {
-      var t = localStorage.getItem('healment_theme');
-      if (!t) t = 'light';
-      document.documentElement.setAttribute('data-theme', t);
-    } catch (e) {}
-  </script>
-
-  <link rel="preload" as="image" href="assets/images/screen-hero.webp" type="image/webp" fetchpriority="high">
-  <link rel="stylesheet" href="css/style.css">
-
-  <!-- Structured data -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": "https://healment.cend.in/#website",
-        "url": "https://healment.cend.in/",
-        "name": "HealMent",
-        "inLanguage": "en",
-        "publisher": { "@id": "https://healment.cend.in/#creator" }
-      },
-      {
-        "@type": "WebPage",
-        "@id": "https://healment.cend.in/#webpage",
-        "url": "https://healment.cend.in/",
-        "name": "HealMent: Journaling App for Better Mental Health",
-        "description": "HealMent is a free journaling app for iPhone and Android with 200+ guided prompts, mood tracking and insights.",
-        "isPartOf": { "@id": "https://healment.cend.in/#website" },
-        "about": { "@id": "https://healment.cend.in/#app" },
-        "primaryImageOfPage": { "@type": "ImageObject", "url": "https://healment.cend.in/assets/images/og-image.png", "width": 1200, "height": 630 },
-        "inLanguage": "en"
-      },
-      {
-        "@type": "MobileApplication",
-        "@id": "https://healment.cend.in/#app",
-        "name": "HealMent",
-        "description": "Journaling app with over 200 guided prompts, mood tracking and insight dashboards to support your mental health.",
-        "applicationCategory": "HealthApplication",
-        "operatingSystem": "iOS, Android",
-        "url": "https://healment.cend.in/",
-        "image": "https://healment.cend.in/assets/images/og-image.png",
-        "downloadUrl": [
-          "https://apps.apple.com/us/app/healment/id1658941963",
-          "https://play.google.com/store/apps/details?id=srikanth.mobileapps.healment"
-        ],
-        "installUrl": "https://apps.apple.com/us/app/healment/id1658941963",
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "author": { "@id": "https://healment.cend.in/#creator" },
-        "featureList": [
-          "200+ guided journaling prompts",
-          "Create your own prompts",
-          "Mood tracking and insight dashboard",
-          "Mental health tips",
-          "Bookmarks for prompts, articles and entries",
-          "Dark and light themes"
-        ]
-      },
-      {
-        "@type": "Person",
-        "@id": "https://healment.cend.in/#creator",
-        "name": "Srikanth Nandiraju",
-        "url": "https://srikanth.nandiraju.com/"
-      }
-    ]
-  }
+    // Flag JS + motion preference before first paint so the preloader / pre-hidden states never flash.
+    (function (d) {
+      d.classList.add('js');
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion-ok', 'is-loading');
+      // Failsafe: if the motion scripts fail to load or run, never leave the page locked behind the preloader.
+      window.addEventListener('load', function () {
+        setTimeout(function () {
+          if (!d.classList.contains('is-loading')) return;
+          d.classList.remove('is-loading', 'motion-ok');
+          var pl = document.getElementById('preloader');
+          if (pl) pl.remove();
+        }, 6000);
+      });
+    })(document.documentElement);
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="wrap nav">
-      <a href="#top" class="brand" aria-label="HealMent home">
-        <img src="assets/images/logo-healment.svg" alt="" width="36" height="36">
-        <span>HealMent</span>
-      </a>
-
-      <nav aria-label="Main">
-        <ul class="nav-links" id="navLinks">
-          <li><a href="#journaling">Journaling</a></li>
-          <li><a href="#prompts">Prompts</a></li>
-          <li><a href="#insights">Insights</a></li>
-          <li><a href="#features">Features</a></li>
-        </ul>
-      </nav>
-
-      <div class="nav-actions">
-        <a class="btn btn-primary btn-small" href="#download">Get the app</a>
-        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
+  <!-- Opening Breath Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="pl-panel pl-panel-top"></div>
+    <div class="pl-panel pl-panel-bottom"></div>
+    <div class="pl-center">
+      <div class="pl-lotus-wrap">
+        <span class="pl-ring"></span>
+        <span class="pl-ring pl-ring-2"></span>
+        <svg class="art-svg pl-lotus" data-art="bloom" data-grad="grad-iridescent" viewBox="0 0 256 256"></svg>
       </div>
-    </div>
-  </header>
-
-  <main id="main">
-
-    <!-- ===================== HERO ===================== -->
-    <section class="hero" id="top">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <h1>Journal your way to better mental health</h1>
-          <p>Write down what is on your mind, follow gentle prompts and see how your mood changes over time.</p>
-          <div class="hero-actions">
-            <div class="store-row">
-              <a class="store-badge" href="https://apps.apple.com/us/app/healment/id1658941963?platform=iphone" target="_blank" rel="noopener noreferrer" aria-label="Download HealMent on the App Store">
-                <svg viewBox="0 0 170 170" aria-hidden="true"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.69-3.04-7.67-7.81-11.96-14.31-7.85-11.92-13.32-25.07-16.42-39.46-3.1-14.38-3.1-27.14 0-38.27 3.69-13.25 10.15-23.77 19.38-31.57 9.23-7.8 19.64-11.83 31.23-12.1 4.58 0 9.87 1.16 15.86 3.5 5.99 2.33 9.77 3.5 11.33 3.5 1.79 0 5.86-1.22 12.21-3.67 6.35-2.45 11.75-3.56 16.2-3.32 12.06.66 21.99 5.09 29.8 13.27-10.71 6.53-15.96 15.42-15.74 26.68.22 8.79 3.57 16.14 10.05 22.05 6.47 5.92 14.17 9.38 23.09 10.39-2.45 7.6-5.59 15.42-9.42 23.47zM119.22 33.15c0-6.73 2.45-13.04 7.35-18.93 4.9-5.89 10.97-9.59 18.2-11.11.22 1.33.33 2.45.33 3.35 0 6.62-2.56 13.1-7.68 19.45-5.12 6.35-11.27 10.05-18.45 11.11-.11-1.33-.25-2.62-.25-3.87z"/></svg>
-                <span><small>Download on the</small><strong>App Store</strong></span>
-              </a>
-              <a class="store-badge" href="https://play.google.com/store/apps/details?id=srikanth.mobileapps.healment" target="_blank" rel="noopener noreferrer" aria-label="Get HealMent on Google Play">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.609 1.814L13.793 12 3.61 22.186c-.368-.344-.61-.83-.61-1.393V3.207c0-.563.242-1.049.61-1.393zm11.238 11.24L4.85 23.051c.316.096.657.149 1.01.149.52 0 1.017-.128 1.464-.356l9.53-5.498-2.007-4.292zm0-2.108l2.007-4.292L7.324 1.156C6.877.928 6.38.8 5.86.8c-.353 0-.694.053-1.01.149l9.997 9.997zm1.096 1.054l2.585 1.492c1.23.71 1.23 1.867 0 2.577l-2.585 1.492-2.164-2.78 2.164-2.781z"/></svg>
-                <span><small>Get it on</small><strong>Google Play</strong></span>
-              </a>
-            </div>
-            <button class="text-link open-qr" type="button" data-qr="ios">On a computer? Scan a code with your phone</button>
-          </div>
-        </div>
-
-        <div class="hero-visual">
-          <div class="phone">
-            <img src="assets/images/screen-hero.webp" alt="HealMent home screen on an iPhone" width="640" height="1286" fetchpriority="high" decoding="async">
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ===================== JOURNALING ===================== -->
-    <section id="journaling" class="defer">
-      <div class="wrap">
-        <div class="split flip">
-          <div class="split-copy">
-            <h2>Get your thoughts out of your head</h2>
-            <p>Writing about your feelings helps you understand them. It gives you a quiet place to think, especially when you feel sad, angry or anxious.</p>
-            <ul class="ticks">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12.5 3 3 5-6"/></svg><span><strong>A safe space.</strong> Say what you feel without being judged.</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12.5 3 3 5-6"/></svg><span><strong>Less stress.</strong> Sort out tangled emotions one line at a time.</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12.5 3 3 5-6"/></svg><span><strong>A clearer mind.</strong> Put it on the page so you can focus on what matters.</span></li>
-            </ul>
-          </div>
-          <div class="phone">
-            <img src="assets/images/screen-journal.webp" alt="HealMent journal entry screen" width="500" height="991" loading="lazy" decoding="async">
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ===================== PROMPTS ===================== -->
-    <section id="prompts" class="defer">
-      <div class="wrap">
-        <div class="split">
-          <div class="split-copy">
-            <h2>Never stare at a blank page</h2>
-            <p>Prompts give your writing a starting point so you can look at different parts of your life. HealMent has over 200 of them, and you can add your own.</p>
-            <ul class="ticks">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12.5 3 3 5-6"/></svg><span><strong>200+ prompts.</strong> Calm, gratitude, reflection, growth and evening topics.</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12.5 3 3 5-6"/></svg><span><strong>Your own words.</strong> Write and save prompts that fit your life.</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12.5 3 3 5-6"/></svg><span><strong>Keep your favourites.</strong> Bookmark the ones that help.</span></li>
-            </ul>
-          </div>
-          <div class="phone">
-            <img src="assets/images/screen-prompts.webp" alt="HealMent guided prompts screen" width="500" height="1014" loading="lazy" decoding="async">
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ===================== INSIGHTS ===================== -->
-    <section id="insights" class="defer">
-      <div class="wrap split flip">
-        <div class="split-copy">
-          <h2>See what lifts you up and what weighs you down</h2>
-          <p>When you read back through your entries, patterns show up. HealMent turns them into simple charts so you can understand your moods and make small changes that last.</p>
-          <ul class="ticks">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12.5 3 3 5-6"/></svg><span><strong>Know your triggers.</strong> Learn what raises your mood and what sets off worry.</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12.5 3 3 5-6"/></svg><span><strong>Watch your progress.</strong> Charts show your moods and how often you write.</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12.5 3 3 5-6"/></svg><span><strong>Build better habits.</strong> Turn what you notice into steady routines.</span></li>
-          </ul>
-        </div>
-        <div class="phone">
-          <img src="assets/images/screen-insights.webp" alt="HealMent mood insights screen" width="500" height="1027" loading="lazy" decoding="async">
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ===================== FEATURES ===================== -->
-    <section id="features" class="defer">
-      <div class="wrap">
-        <div class="center-head">
-          <h2>Everything you need, nothing you don’t</h2>
-          <p>Simple tools to help you feel stronger, calmer and more hopeful every day.</p>
-        </div>
-
-        <div class="feature-grid">
-          <article class="feature">
-            <img src="assets/icons/tips.svg" alt="" width="56" height="56" loading="lazy" decoding="async">
-            <h3>Mental health tips</h3>
-            <p>Easy-to-follow tips and ideas to help you feel stronger and more hopeful.</p>
-          </article>
-          <article class="feature">
-            <img src="assets/icons/prompts.svg" alt="" width="56" height="56" loading="lazy" decoding="async">
-            <h3>Guided prompts</h3>
-            <p>Questions that focus your writing and make it easier to journal every day.</p>
-          </article>
-          <article class="feature">
-            <img src="assets/icons/journal.svg" alt="" width="56" height="56" loading="lazy" decoding="async">
-            <h3>Easy journaling</h3>
-            <p>A simple screen for writing about how you feel. No setup, no fuss.</p>
-          </article>
-          <article class="feature">
-            <img src="assets/icons/mood.svg" alt="" width="56" height="56" loading="lazy" decoding="async">
-            <h3>Insight dashboard</h3>
-            <p>Charts of your moods and how often you write, so you can see the bigger picture.</p>
-          </article>
-          <article class="feature">
-            <img src="assets/icons/themes.svg" alt="" width="56" height="56" loading="lazy" decoding="async">
-            <h3>Dark and light themes</h3>
-            <p>Pick the look you like. Dark mode is easy on the eyes when you write at night.</p>
-          </article>
-          <article class="feature">
-            <img src="assets/icons/bookmarks.svg" alt="" width="56" height="56" loading="lazy" decoding="async">
-            <h3>Bookmarks</h3>
-            <p>Save the prompts, articles and entries that help you, and find them again fast.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ===================== DOWNLOAD ===================== -->
-    <section id="download" class="cta defer">
-      <div class="wrap">
-        <div class="cta-card">
-          <div class="cta-copy">
-            <h2>Take the first calm step today</h2>
-            <p>Feel clearer, worry less and get to know yourself better. Free for iPhone and Android.</p>
-            <div class="store-row">
-              <a class="store-badge" href="https://apps.apple.com/us/app/healment/id1658941963?platform=iphone" target="_blank" rel="noopener noreferrer" aria-label="Download HealMent on the App Store">
-                <svg viewBox="0 0 170 170" aria-hidden="true"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.69-3.04-7.67-7.81-11.96-14.31-7.85-11.92-13.32-25.07-16.42-39.46-3.1-14.38-3.1-27.14 0-38.27 3.69-13.25 10.15-23.77 19.38-31.57 9.23-7.8 19.64-11.83 31.23-12.1 4.58 0 9.87 1.16 15.86 3.5 5.99 2.33 9.77 3.5 11.33 3.5 1.79 0 5.86-1.22 12.21-3.67 6.35-2.45 11.75-3.56 16.2-3.32 12.06.66 21.99 5.09 29.8 13.27-10.71 6.53-15.96 15.42-15.74 26.68.22 8.79 3.57 16.14 10.05 22.05 6.47 5.92 14.17 9.38 23.09 10.39-2.45 7.6-5.59 15.42-9.42 23.47zM119.22 33.15c0-6.73 2.45-13.04 7.35-18.93 4.9-5.89 10.97-9.59 18.2-11.11.22 1.33.33 2.45.33 3.35 0 6.62-2.56 13.1-7.68 19.45-5.12 6.35-11.27 10.05-18.45 11.11-.11-1.33-.25-2.62-.25-3.87z"/></svg>
-                <span><small>Download on the</small><strong>App Store</strong></span>
-              </a>
-              <a class="store-badge" href="https://play.google.com/store/apps/details?id=srikanth.mobileapps.healment" target="_blank" rel="noopener noreferrer" aria-label="Get HealMent on Google Play">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.609 1.814L13.793 12 3.61 22.186c-.368-.344-.61-.83-.61-1.393V3.207c0-.563.242-1.049.61-1.393zm11.238 11.24L4.85 23.051c.316.096.657.149 1.01.149.52 0 1.017-.128 1.464-.356l9.53-5.498-2.007-4.292zm0-2.108l2.007-4.292L7.324 1.156C6.877.928 6.38.8 5.86.8c-.353 0-.694.053-1.01.149l9.997 9.997zm1.096 1.054l2.585 1.492c1.23.71 1.23 1.867 0 2.577l-2.585 1.492-2.164-2.78 2.164-2.781z"/></svg>
-                <span><small>Get it on</small><strong>Google Play</strong></span>
-              </a>
-            </div>
-            <button class="text-link open-qr" type="button" data-qr="android">Scan a code with your phone</button>
-          </div>
-          <div class="art" role="img" aria-label="Animated illustration of a rocket taking off">
-            <div class="lottie" data-lottie="assets/lottie/launch.json"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-
-  <!-- ===================== FOOTER ===================== -->
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <img class="footer-logo" src="assets/images/logo-healment.svg" alt="HealMent logo" width="56" height="56" loading="lazy" decoding="async">
-      <p class="footer-copy">© 2026 HealMent. All rights reserved.</p>
-      <nav class="footer-nav" aria-label="Footer">
-        <a href="#features">Features</a>
-        <a href="#prompts">Prompts</a>
-        <a href="#insights">Insights</a>
-        <a href="privacy_policy.html">Privacy Policy</a>
-        <a href="terms_of_service.html">Terms of Service</a>
-        <a href="contact.html">Contact</a>
-        <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch between dark and light colours">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-        </button>
-      </nav>
-      <p class="footer-credit">
-        HealMent app &amp; website designed and developed by
-        <a href="https://srikanth.nandiraju.com/" target="_blank" rel="noopener">Srikanth Nandiraju</a>
-        · <a href="https://ai.nandiraju.com/" target="_blank" rel="noopener">Talk to the digital twin of Srikanth Nandiraju</a>
-      </p>
-    </div>
-  </footer>
-
-
-  <!-- Phone scan dialog -->
-  <div class="modal" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
-    <div class="modal-box">
-      <button class="icon-btn modal-close" id="qrClose" type="button" aria-label="Close">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-      </button>
-      <h2 id="qrTitle" style="font-size:1.5rem">Open HealMent on your phone</h2>
-      <p>Point your camera at the code.</p>
-      <div class="modal-tabs" role="group" aria-label="Phone type">
-        <button type="button" class="chip" data-qr-tab="ios" aria-pressed="true">iPhone</button>
-        <button type="button" class="chip" data-qr-tab="android" aria-pressed="false">Android</button>
-      </div>
-      <div class="qr" id="qrIos"><img data-src="assets/images/qr-ios.svg" alt="Code to open HealMent in the App Store" width="180" height="180"></div>
-      <div class="qr" id="qrAndroid" hidden><img data-src="assets/images/qr-android.svg" alt="Code to open HealMent in Google Play" width="180" height="180"></div>
+      <p class="pl-word" id="plWord">breathe in</p>
+      <div class="pl-meter"><span class="pl-meter-fill" id="plMeter"></span></div>
+      <span class="pl-count" id="plCount">000</span>
     </div>
   </div>
 
-  <button class="icon-btn to-top" id="toTop" type="button" aria-label="Back to top">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
-  </button>
+  <!-- Scroll progress filament -->
+  <div class="scroll-filament" aria-hidden="true"><span class="scroll-filament-fill"></span></div>
 
-  <script src="js/main.js" defer></script>
+  <!-- Shared SVG Gradient & Luminous Filter Definitions -->
+  <svg class="svg-defs-vault" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- Dynamic theme primary stroke gradient (userSpaceOnUse ensures crisp strokes on horizontal/vertical lines!) -->
+      <linearGradient id="grad-theme" gradientUnits="userSpaceOnUse" x1="30" y1="30" x2="226" y2="226">
+        <stop id="gt-stop-1" offset="0%" stop-color="#5EEAD4" />
+        <stop id="gt-stop-2" offset="50%" stop-color="#A78BFA" />
+        <stop id="gt-stop-3" offset="100%" stop-color="#F472B6" />
+      </linearGradient>
+
+      <!-- Curated Multi-Color Gradients for Creative SVG Variations -->
+      <linearGradient id="grad-dawn" gradientUnits="userSpaceOnUse" x1="30" y1="30" x2="226" y2="226">
+        <stop offset="0%" stop-color="#E86A7D" />
+        <stop offset="50%" stop-color="#F29E6B" />
+        <stop offset="100%" stop-color="#8B72E0" />
+      </linearGradient>
+
+      <linearGradient id="grad-forest" gradientUnits="userSpaceOnUse" x1="30" y1="30" x2="226" y2="226">
+        <stop offset="0%" stop-color="#2D8B70" />
+        <stop offset="50%" stop-color="#58B392" />
+        <stop offset="100%" stop-color="#C89B54" />
+      </linearGradient>
+
+      <linearGradient id="grad-dusk" gradientUnits="userSpaceOnUse" x1="30" y1="30" x2="226" y2="226">
+        <stop offset="0%" stop-color="#E07253" />
+        <stop offset="50%" stop-color="#D45B8C" />
+        <stop offset="100%" stop-color="#6B5EC7" />
+      </linearGradient>
+
+      <linearGradient id="grad-midnight" gradientUnits="userSpaceOnUse" x1="30" y1="30" x2="226" y2="226">
+        <stop offset="0%" stop-color="#6EE7F0" />
+        <stop offset="50%" stop-color="#A78BFA" />
+        <stop offset="100%" stop-color="#F9A8D4" />
+      </linearGradient>
+
+      <linearGradient id="grad-sky" gradientUnits="userSpaceOnUse" x1="30" y1="30" x2="226" y2="226">
+        <stop offset="0%" stop-color="#4A8FE7" />
+        <stop offset="50%" stop-color="#8B7CE8" />
+        <stop offset="100%" stop-color="#E87DA6" />
+      </linearGradient>
+
+      <linearGradient id="grad-gold" gradientUnits="userSpaceOnUse" x1="30" y1="30" x2="226" y2="226">
+        <stop offset="0%" stop-color="#F59E56" />
+        <stop offset="50%" stop-color="#E86B7D" />
+        <stop offset="100%" stop-color="#C084FC" />
+      </linearGradient>
+
+      <linearGradient id="grad-iridescent" gradientUnits="userSpaceOnUse" x1="30" y1="30" x2="226" y2="226">
+        <stop offset="0%" stop-color="#F472B6" />
+        <stop offset="33%" stop-color="#F59E0B" />
+        <stop offset="66%" stop-color="#34D399" />
+        <stop offset="100%" stop-color="#818CF8" />
+      </linearGradient>
+
+      <!-- Soft Luminous Glow Filter -->
+      <filter id="svg-glow" x="-25%" y="-25%" width="150%" height="150%">
+        <feGaussianBlur stdDeviation="2.5" result="blur" />
+        <feMerge>
+          <feMergeNode in="blur" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Ambient Living Aurora Background -->
+  <div class="aurora-canvas" aria-hidden="true">
+    <div class="aurora-orb aurora-orb-1"></div>
+    <div class="aurora-orb aurora-orb-2"></div>
+    <div class="aurora-orb aurora-orb-3"></div>
+    <div class="grain-overlay"></div>
+  </div>
+
+  <!-- Floating Glassmorphic Navigation -->
+  <header class="site-header" id="siteHeader">
+    <nav class="nav-shell">
+      <a href="#top" class="brand-link" aria-label="HealMent Home">
+        <span class="brand-mark">
+          <svg class="art-svg" data-art="bloom" data-grad="grad-theme" viewBox="0 0 256 256"></svg>
+        </span>
+        <span class="brand-name">Heal<em>Ment</em></span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#breathe">Breathe</a></li>
+        <li><a href="#landscapes">Landscapes</a></li>
+        <li><a href="#inside">Inside the App</a></li>
+        <li><a href="#nutrition">Nutrition</a></li>
+        <li><a href="#stories">Stories</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <!-- Live Mood / Atmosphere Switcher -->
+        <div class="atmosphere-switcher" role="group" aria-label="Switch color atmosphere">
+          <button class="atmo-btn" data-set-theme="dawn" title="Dawn Calm" aria-label="Dawn Calm atmosphere">
+            <span class="atmo-swatch swatch-dawn"></span>
+          </button>
+          <button class="atmo-btn" data-set-theme="forest" title="Forest Stillness" aria-label="Forest Stillness atmosphere">
+            <span class="atmo-swatch swatch-forest"></span>
+          </button>
+          <button class="atmo-btn" data-set-theme="dusk" title="Golden Dusk" aria-label="Golden Dusk atmosphere">
+            <span class="atmo-swatch swatch-dusk"></span>
+          </button>
+          <button class="atmo-btn active" data-set-theme="midnight" title="Midnight Sanctuary" aria-label="Midnight Sanctuary atmosphere">
+            <span class="atmo-swatch swatch-midnight"></span>
+          </button>
+        </div>
+
+        <a href="mobile-app.html" class="btn btn-primary btn-sm">Launch App</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- =====================================================
+         HERO: THE LIVING MINDSCAPE DIORAMA
+    ====================================================== -->
+    <section class="hero-section">
+      <!-- Composed Multi-Layer Parallax SVG Diorama -->
+      <div class="hero-diorama" id="heroDiorama" aria-hidden="true">
+        <!-- Celestial Layer -->
+        <div class="diorama-item item-sun parallax-layer" data-depth="0.18">
+          <svg class="art-svg draw-hero" data-art="25" data-grad="grad-theme" viewBox="0 0 256 256"></svg>
+        </div>
+        <div class="diorama-item item-moon parallax-layer" data-depth="0.22">
+          <svg class="art-svg draw-hero" data-art="16" data-grad="grad-midnight" viewBox="0 0 256 256"></svg>
+        </div>
+        <div class="diorama-item item-stars-1 parallax-layer" data-depth="0.14">
+          <svg class="art-svg draw-hero" data-art="21" data-grad="grad-theme" viewBox="0 0 256 256"></svg>
+        </div>
+        <div class="diorama-item item-stars-2 parallax-layer" data-depth="0.2">
+          <svg class="art-svg draw-hero" data-art="22" data-grad="grad-theme" viewBox="0 0 256 256"></svg>
+        </div>
+
+        <!-- Drifting Clouds -->
+        <div class="diorama-item item-cloud-1 float-cloud-slow parallax-layer" data-depth="0.12">
+          <svg class="art-svg draw-hero" data-art="1" data-grad="grad-theme" viewBox="0 0 256 256"></svg>
+        </div>
+        <div class="diorama-item item-cloud-2 float-cloud-med parallax-layer" data-depth="0.16">
+          <svg class="art-svg draw-hero" data-art="2" data-grad="grad-theme" viewBox="0 0 256 256"></svg>
+        </div>
+        <div class="diorama-item item-cloud-3 float-cloud-slow parallax-layer" data-depth="0.1">
+          <svg class="art-svg draw-hero" data-art="3" data-grad="grad-theme" viewBox="0 0 256 256"></svg>
+        </div>
+
+        <!-- Rising Balloon, Birds & Butterflies -->
+        <div class="diorama-item item-balloon float-vertical parallax-layer" data-depth="0.28">
+          <svg class="art-svg draw-hero" data-art="97" data-grad="grad-theme" viewBox="0 0 256 256"></svg>
+        </div>
+        <div class="diorama-item item-birds float-drift parallax-layer" data-depth="0.24">
+          <svg class="art-svg draw-hero" data-art="29" data-grad="grad-theme" viewBox="0 0 256 256"></svg>
+        </div>
+        <div class="diorama-item item-butterflies float-flutter parallax-layer" data-depth="0.3">
+          <svg class="art-svg draw-hero" data-art="32" data-grad="grad-theme" viewBox="0 0 256 256"></svg>
+        </div>
+
+        <!-- Distant Horizon & Mountains -->
+        <div class="diorama-item item-mountains-left parallax-layer" data-depth="0.06">
+          <svg class="art-svg draw-hero" data-art="56" data-grad="grad-theme" viewBox="0 0 256 256"></svg>
+        </div>
+        <div class="diorama-item item-mountains-right parallax-layer" data-depth="0.08">
+          <svg class="art-svg draw-hero" data-art="64" data-grad="grad-theme" viewBox="0 0 256 256"></svg>
+        </div>
+        <div class="diorama-item item-hills-center parallax-layer" data-depth="0.04">
+          <svg class="art-svg draw-hero" data-art="91" data-grad="grad-theme" viewBox="0 0 256 256"></svg>
+        </div>
+        <div class="diorama-item item-tree-left parallax-layer" data-depth="0.1">
+          <svg class="art-svg draw-hero" data-art="84" data-grad="grad-theme" viewBox="0 0 256 256"></svg>
+        </div>
+        <div class="diorama-item item-tree-right parallax-layer" data-depth="0.11">
+          <svg class="art-svg draw-hero" data-art="65" data-grad="grad-theme" viewBox="0 0 256 256"></svg>
+        </div>
+      </div>
+
+      <!-- Hero Foreground Content -->
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-pill hero-reveal">
+            <span class="pulse-dot"></span>
+            <span>iOS &amp; Android · Mindful Companion</span>
+          </div>
+
+          <h1 class="hero-title hero-reveal">
+            A quieter sky<br />
+            for your <em>inner world.</em>
+          </h1>
+
+          <p class="hero-subtitle hero-reveal">
+            <strong>HealMent</strong> turns daily stress into gentle rituals — blending tactile breathwork, inner-weather check-ins, mindful journaling, and restorative soundscapes designed to calm your nervous system in minutes.
+          </p>
+
+          <div class="hero-cta-group hero-reveal">
+            <a href="mobile-app.html" class="btn btn-primary btn-lg">
+              <span>Launch Live App</span>
+              <svg class="btn-arrow" viewBox="0 0 20 20" fill="none"><path d="M4.5 10h11m0 0-4-4m4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <button class="btn btn-glass btn-lg" id="heroBreathTrigger" type="button">
+              <span class="mini-icon">
+                <svg class="art-svg" data-art="24" data-grad="grad-theme" viewBox="0 0 256 256"></svg>
+              </span>
+              <span>Try a 16s Breath</span>
+            </button>
+          </div>
+
+          <div class="hero-trust hero-reveal">
+            <div class="trust-pill">
+              <strong>4.9 <img class="ui-icon" src="assets/icons/star.svg" alt="" aria-hidden="true" /></strong>
+              <span>App Store</span>
+            </div>
+            <span class="trust-sep"></span>
+            <div class="trust-pill">
+              <strong>120k+</strong>
+              <span>Daily Rituals</span>
+            </div>
+            <span class="trust-sep"></span>
+            <div class="trust-pill">
+              <span class="atmo-label-live" id="atmoNameLive">Midnight Sanctuary</span>
+              <span>Active Mood</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sculpted Realistic iPhone 16 Pro Preview with Real iOS App Screenshots -->
+        <div class="hero-device-stage hero-reveal">
+          <div class="device-halo"></div>
+          <div class="phone-frame" id="heroPhone">
+            <!-- Realistic Side Hardware Buttons -->
+            <span class="hw-btn hw-action" aria-hidden="true"></span>
+            <span class="hw-btn hw-vol-up" aria-hidden="true"></span>
+            <span class="hw-btn hw-vol-down" aria-hidden="true"></span>
+            <span class="hw-btn hw-power" aria-hidden="true"></span>
+
+            <div class="phone-bezel">
+              <div class="phone-island" aria-hidden="true">
+                <span class="island-camera"></span>
+              </div>
+
+              <div class="phone-screen phone-screen--photo hero-phone-screen">
+                <div class="phone-shot-stack" id="heroShotStack">
+                  <img class="phone-shot-img is-active" data-shot="today-midnight" src="assets/screenshots/ios/01_today_midnight.webp" alt="HealMent iOS Today screen in Midnight Sanctuary theme" width="600" height="1304" fetchpriority="high" decoding="async" />
+                  <img class="phone-shot-img" data-shot="today-dawn" src="assets/screenshots/ios/02_today_dawn.webp" alt="HealMent iOS Today screen in Dawn Calm theme" width="600" height="1304" loading="lazy" decoding="async" />
+                  <img class="phone-shot-img" data-shot="breathe" src="assets/screenshots/ios/04_breathe_stillness.webp" alt="HealMent iOS Breathe with Stillness screen" width="600" height="1304" loading="lazy" decoding="async" />
+                  <img class="phone-shot-img" data-shot="release" src="assets/screenshots/ios/05_release_worry.webp" alt="HealMent iOS Thought Release screen" width="600" height="1304" loading="lazy" decoding="async" />
+                  <img class="phone-shot-img" data-shot="nourish" src="assets/screenshots/ios/06_nourish_gut_brain.webp" alt="HealMent iOS Nourish Gut-Brain screen" width="600" height="1304" loading="lazy" decoding="async" />
+                  <img class="phone-shot-img" data-shot="journal" src="assets/screenshots/ios/08_journal_write.webp" alt="HealMent iOS Mindful Journal screen" width="600" height="1304" loading="lazy" decoding="async" />
+                  <img class="phone-shot-img" data-shot="insights" src="assets/screenshots/ios/03_insights_dashboard.webp" alt="HealMent iOS Insights Dashboard screen" width="600" height="1304" loading="lazy" decoding="async" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive iOS Screen Switcher -->
+          <div class="hero-screen-switcher" role="tablist" aria-label="Preview HealMent iOS screens">
+            <button type="button" class="hero-shot-pill is-active" data-hero-shot="today" role="tab" aria-selected="true">Today</button>
+            <button type="button" class="hero-shot-pill" data-hero-shot="breathe" role="tab" aria-selected="false">Breathe</button>
+            <button type="button" class="hero-shot-pill" data-hero-shot="release" role="tab" aria-selected="false">Release</button>
+            <button type="button" class="hero-shot-pill" data-hero-shot="nourish" role="tab" aria-selected="false">Nourish</button>
+            <button type="button" class="hero-shot-pill" data-hero-shot="journal" role="tab" aria-selected="false">Journal</button>
+            <button type="button" class="hero-shot-pill" data-hero-shot="insights" role="tab" aria-selected="false">Insights</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         INTERACTIVE BREATHING SANCTUARY: BREATHE WITH THE SUN
+    ====================================================== -->
+    <section class="section breathing-section" id="breathe">
+      <div class="container">
+        <div class="breathing-pavilion reveal-up">
+          <div class="pavilion-header">
+            <span class="section-kicker">Interactive Sensory Preview</span>
+            <h2 class="section-title">Breathe with the <em>living sun.</em></h2>
+            <p class="section-lead">
+              Experience how <strong>HealMent</strong> pairs kinetic line-art motion with paced respiration. Press begin and follow the rhythm.
+            </p>
+          </div>
+
+          <div class="breath-mode-pills" role="tablist" aria-label="Breathing cadence">
+            <button class="mode-pill active" data-pattern="4,4,4,4" data-name="Box Calm" type="button">Box Calm · 4-4-4-4</button>
+            <button class="mode-pill" data-pattern="4,7,8,0" data-name="Deep Release" type="button">Deep Release · 4-7-8</button>
+            <button class="mode-pill" data-pattern="3,2,4,1" data-name="Quick Reset" type="button">Quick Reset · 3-2-4</button>
+          </div>
+
+          <!-- Clean Concentric Breathing Mandala (Zero Colliding Strokes) -->
+          <div class="breath-mandala-stage" id="breathStage">
+            <div class="breath-aurora-glow" id="breathGlow"></div>
+            <div class="breath-ring ring-3" id="breathRing3"></div>
+            <div class="breath-ring ring-2" id="breathRing2"></div>
+            <div class="breath-ring ring-1" id="breathRing1"></div>
+
+            <!-- Live GSAP Circular Progress Track -->
+            <svg class="breath-progress-svg" viewBox="0 0 240 240" aria-hidden="true">
+              <circle class="bp-track" cx="120" cy="120" r="108" />
+              <circle class="bp-arc" id="breathProgressArc" cx="120" cy="120" r="108" stroke="url(#grad-theme)" />
+            </svg>
+
+            <!-- Wide, Delicate Sun Halo (Separated Cleanly from Center Core) -->
+            <div class="mandala-layer layer-sun-outer" id="mandalaSunOuter">
+              <svg class="art-svg" data-art="24" data-grad="grad-theme" data-stroke-mult="0.65" viewBox="0 0 256 256"></svg>
+            </div>
+
+            <!-- Frosted Inner Sanctuary Core with Breathing Lotus -->
+            <div class="mandala-core-disc" id="mandalaCoreDisc">
+              <div class="mandala-layer layer-lotus-core" id="mandalaLotus">
+                <svg class="art-svg" data-art="bloom" data-grad="grad-iridescent" data-stroke-mult="0.95" viewBox="0 0 256 256"></svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Clean Editorial Phase Readout Below the Mandala (Never Overlaps Art) -->
+          <div class="breath-hud">
+            <div class="breath-readout">
+              <span class="breath-phase" id="breathPhase">Ready to Breathe</span>
+              <span class="breath-count" id="breathCount">Select a rhythm and press begin</span>
+            </div>
+            <div class="breath-phase-dots" aria-hidden="true">
+              <span class="bp-dot" data-step="0">Inhale</span>
+              <span class="bp-dot" data-step="1">Hold</span>
+              <span class="bp-dot" data-step="2">Exhale</span>
+              <span class="bp-dot" data-step="3">Rest</span>
+            </div>
+          </div>
+
+          <div class="breath-controls">
+            <button class="btn btn-primary btn-lg" id="breathToggleBtn" type="button">
+              <span id="breathBtnLabel">Begin Breathing Session</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         INNER LANDSCAPES: 4 GRADIENT-VARIATION BENTO SCENES
+    ====================================================== -->
+    <section class="section landscapes-section" id="landscapes">
+      <div class="container">
+        <div class="section-header-center reveal-up">
+          <span class="section-kicker">Curated Worlds</span>
+          <h2 class="section-title">Four gentle worlds, crafted for <em>how you actually feel.</em></h2>
+          <p class="section-lead">
+            Every mood deserves its own color, tempo, and visual horizon. Explore the four pillars inside HealMent.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Card 1: Guided Stillness (Rose / Peach Silk Gradient) -->
+          <article class="bento-card card-wide theme-card-rose reveal-card">
+            <div class="bento-content">
+              <span class="card-tag">01 · Mindfulness</span>
+              <h3>Guided Stillness</h3>
+              <p>Short, warm voice sessions that meet racing thoughts with gentle imagery — never rigid rules or guilt.</p>
+              <span class="card-meta">3 – 15 min sessions · Daily Horizons</span>
+            </div>
+            <div class="bento-diorama diorama-stillness" aria-hidden="true">
+              <svg class="art-svg draw-scroll sc-rainbow" data-art="46" data-grad="grad-dawn" viewBox="0 0 256 256"></svg>
+              <svg class="art-svg draw-scroll sc-birds" data-art="29" data-grad="grad-dawn" viewBox="0 0 256 256"></svg>
+              <svg class="art-svg draw-scroll sc-lotus" data-art="bloom" data-grad="grad-gold" viewBox="0 0 256 256"></svg>
+              <svg class="art-svg draw-scroll sc-boat" data-art="80" data-grad="grad-dawn" viewBox="0 0 256 256"></svg>
+            </div>
+          </article>
+
+          <!-- Card 2: Thought Release (Sky / Lavender Mist Gradient) -->
+          <article class="bento-card card-tall theme-card-sky reveal-card">
+            <div class="bento-content">
+              <span class="card-tag">02 · Emotional Unwind</span>
+              <h3>Thought Release</h3>
+              <p>Name a worry, place it in a floating balloon, and watch it drift gently beyond the clouds.</p>
+              <span class="card-meta">Interactive CBT · Instant Relief</span>
+            </div>
+            <div class="bento-diorama diorama-release" aria-hidden="true">
+              <svg class="art-svg draw-scroll sc-cloud-a" data-art="1" data-grad="grad-sky" viewBox="0 0 256 256"></svg>
+              <svg class="art-svg draw-scroll sc-cloud-b" data-art="3" data-grad="grad-sky" viewBox="0 0 256 256"></svg>
+              <svg class="art-svg draw-scroll sc-hotair" data-art="97" data-grad="grad-dusk" viewBox="0 0 256 256"></svg>
+              <svg class="art-svg draw-scroll sc-balloons" data-art="31" data-grad="grad-sky" viewBox="0 0 256 256"></svg>
+            </div>
+          </article>
+
+          <!-- Card 3: Sleep Constellations (Deep Midnight Aurora Gradient) -->
+          <article class="bento-card card-tall theme-card-midnight reveal-card">
+            <div class="bento-content">
+              <span class="card-tag">03 · Restorative Sleep</span>
+              <h3>Sleep Constellations</h3>
+              <p>Slow-fading twilight stories, brown noise, and starlit soundscapes that dissolve late-night overthinking.</p>
+              <span class="card-meta">Spatial Audio · Auto-Fade Timer</span>
+            </div>
+            <div class="bento-diorama diorama-sleep" aria-hidden="true">
+              <svg class="art-svg draw-scroll sc-moon" data-art="16" data-grad="grad-midnight" viewBox="0 0 256 256"></svg>
+              <svg class="art-svg draw-scroll sc-constellation" data-art="20" data-grad="grad-midnight" viewBox="0 0 256 256"></svg>
+              <svg class="art-svg draw-scroll sc-comet" data-art="19" data-grad="grad-iridescent" viewBox="0 0 256 256"></svg>
+              <svg class="art-svg draw-scroll sc-saturn" data-art="7" data-grad="grad-midnight" viewBox="0 0 256 256"></svg>
+            </div>
+          </article>
+
+          <!-- Card 4: Grounded Daily Rituals (Botanical Sage Gradient) -->
+          <article class="bento-card card-wide theme-card-sage reveal-card">
+            <div class="bento-content">
+              <span class="card-tag">04 · Grounding &amp; Habits</span>
+              <h3>Grounded Daily Rituals</h3>
+              <p>Build sustainable calm with micro-pauses — a five-minute bench breath, a mindful walk, or an evening gratitude spark.</p>
+              <span class="card-meta">Gentle Streaks · Zero Pressure</span>
+            </div>
+            <div class="bento-diorama diorama-rituals" aria-hidden="true">
+              <svg class="art-svg draw-scroll sc-tent" data-art="38" data-grad="grad-forest" viewBox="0 0 256 256"></svg>
+              <svg class="art-svg draw-scroll sc-bench" data-art="60" data-grad="grad-forest" viewBox="0 0 256 256"></svg>
+              <svg class="art-svg draw-scroll sc-pine" data-art="84" data-grad="grad-forest" viewBox="0 0 256 256"></svg>
+              <svg class="art-svg draw-scroll sc-butterfly" data-art="32" data-grad="grad-gold" viewBox="0 0 256 256"></svg>
+              <svg class="art-svg draw-scroll sc-flower" data-art="76" data-grad="grad-forest" viewBox="0 0 256 256"></svg>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         INSIDE HEALMENT: 3D CONCAVE REFLECTION GALLERY (REAL iOS SCREENS)
+    ====================================================== -->
+    <section class="section reflection-section" id="inside">
+      <div class="reflection-stage" id="reflectionStage">
+        <div class="stage-floor" aria-hidden="true"></div>
+
+        <div class="reflection-header reveal-up">
+          <span class="section-kicker">Inside HealMent · iOS App Gallery</span>
+          <h2 class="section-title">Designed to feel like <em>a deep exhale.</em></h2>
+          <p class="reflection-hint">Drag horizontally or click any iOS screen to swing it into focus · click centered screen to zoom</p>
+        </div>
+
+        <div class="arc-viewport" id="arcViewport">
+          <div class="arc-camera">
+            <div class="arc-ring" id="arcRing">
+
+              <div class="portal portal--shot" style="--ang: -65deg;" data-ang="-65" data-shot-src="assets/screenshots/ios/12_settings_themes.webp" data-shot-title="Atmospheres &amp; Privacy">
+                <div class="portal__label">Atmospheres</div>
+                <div class="portal__frame portal__frame--shot">
+                  <img class="portal__shot-img" src="assets/screenshots/ios/12_settings_themes.webp" alt="HealMent iOS Settings &amp; Atmosphere Themes" width="600" height="1304" loading="lazy" decoding="async" />
+                </div>
+              </div>
+
+              <div class="portal portal--shot" style="--ang: -52deg;" data-ang="-52" data-shot-src="assets/screenshots/ios/11_wellness_quiz.webp" data-shot-title="Wellness Check-In">
+                <div class="portal__label">Wellness Quiz</div>
+                <div class="portal__frame portal__frame--shot">
+                  <img class="portal__shot-img" src="assets/screenshots/ios/11_wellness_quiz.webp" alt="HealMent iOS Wellness Check-In Quiz" width="600" height="1304" loading="lazy" decoding="async" />
+                </div>
+              </div>
+
+              <div class="portal portal--shot" style="--ang: -39deg;" data-ang="-39" data-shot-src="assets/screenshots/ios/10_sos_calm_rescue.webp" data-shot-title="SOS Calm Rescue">
+                <div class="portal__label">SOS Calm</div>
+                <div class="portal__frame portal__frame--shot">
+                  <img class="portal__shot-img" src="assets/screenshots/ios/10_sos_calm_rescue.webp" alt="HealMent iOS SOS Calm Rescue" width="600" height="1304" loading="lazy" decoding="async" />
+                </div>
+              </div>
+
+              <div class="portal portal--shot" style="--ang: -26deg;" data-ang="-26" data-shot-src="assets/screenshots/ios/09_journal_prompts.webp" data-shot-title="200+ Guided Prompts">
+                <div class="portal__label">Guided Prompts</div>
+                <div class="portal__frame portal__frame--shot">
+                  <img class="portal__shot-img" src="assets/screenshots/ios/09_journal_prompts.webp" alt="HealMent iOS 200+ Guided Journal Prompts" width="600" height="1304" loading="lazy" decoding="async" />
+                </div>
+              </div>
+
+              <div class="portal portal--shot" style="--ang: -13deg;" data-ang="-13" data-shot-src="assets/screenshots/ios/04_breathe_stillness.webp" data-shot-title="Breathe with Stillness">
+                <div class="portal__label">Breathe</div>
+                <div class="portal__frame portal__frame--shot">
+                  <img class="portal__shot-img" src="assets/screenshots/ios/04_breathe_stillness.webp" alt="HealMent iOS Breathe with Stillness" width="600" height="1304" loading="lazy" decoding="async" />
+                </div>
+              </div>
+
+              <div class="portal portal--shot is-center is-focused" style="--ang: 0deg;" data-ang="0" data-shot-src="assets/screenshots/ios/01_today_midnight.webp" data-shot-title="Today Sanctuary · Midnight">
+                <div class="portal__label">Today</div>
+                <div class="portal__frame portal__frame--shot">
+                  <img class="portal__shot-img" src="assets/screenshots/ios/01_today_midnight.webp" alt="HealMent iOS Today Sanctuary" width="600" height="1304" loading="lazy" decoding="async" />
+                </div>
+              </div>
+
+              <div class="portal portal--shot" style="--ang: 13deg;" data-ang="13" data-shot-src="assets/screenshots/ios/05_release_worry.webp" data-shot-title="Thought Release">
+                <div class="portal__label">Thought Release</div>
+                <div class="portal__frame portal__frame--shot">
+                  <img class="portal__shot-img" src="assets/screenshots/ios/05_release_worry.webp" alt="HealMent iOS Thought Release" width="600" height="1304" loading="lazy" decoding="async" />
+                </div>
+              </div>
+
+              <div class="portal portal--shot" style="--ang: 26deg;" data-ang="26" data-shot-src="assets/screenshots/ios/06_nourish_gut_brain.webp" data-shot-title="Nourish &amp; Gut-Brain">
+                <div class="portal__label">Nourish</div>
+                <div class="portal__frame portal__frame--shot">
+                  <img class="portal__shot-img" src="assets/screenshots/ios/06_nourish_gut_brain.webp" alt="HealMent iOS Nourish Gut-Brain Tracker" width="600" height="1304" loading="lazy" decoding="async" />
+                </div>
+              </div>
+
+              <div class="portal portal--shot" style="--ang: 39deg;" data-ang="39" data-shot-src="assets/screenshots/ios/07_sounds_soundscapes.webp" data-shot-title="Spatial Soundscapes">
+                <div class="portal__label">Soundscapes</div>
+                <div class="portal__frame portal__frame--shot">
+                  <img class="portal__shot-img" src="assets/screenshots/ios/07_sounds_soundscapes.webp" alt="HealMent iOS Spatial Soundscapes" width="600" height="1304" loading="lazy" decoding="async" />
+                </div>
+              </div>
+
+              <div class="portal portal--shot" style="--ang: 52deg;" data-ang="52" data-shot-src="assets/screenshots/ios/08_journal_write.webp" data-shot-title="Mindful Journal">
+                <div class="portal__label">Journal</div>
+                <div class="portal__frame portal__frame--shot">
+                  <img class="portal__shot-img" src="assets/screenshots/ios/08_journal_write.webp" alt="HealMent iOS Mindful Journal" width="600" height="1304" loading="lazy" decoding="async" />
+                </div>
+              </div>
+
+              <div class="portal portal--shot" style="--ang: 65deg;" data-ang="65" data-shot-src="assets/screenshots/ios/03_insights_dashboard.webp" data-shot-title="Insights Dashboard">
+                <div class="portal__label">Insights</div>
+                <div class="portal__frame portal__frame--shot">
+                  <img class="portal__shot-img" src="assets/screenshots/ios/03_insights_dashboard.webp" alt="HealMent iOS Insights Dashboard" width="600" height="1304" loading="lazy" decoding="async" />
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <div class="reflection-footer-cta">
+          <a href="mobile-app.html" class="btn btn-glass btn-sm">
+            <span>Open Full Interactive Mobile App</span>
+            <svg class="btn-arrow" viewBox="0 0 20 20" fill="none"><path d="M4.5 10h11m0 0-4-4m4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         EVIDENCE-BASED MIND-PEACE DIETARY GUIDELINES
+    ====================================================== -->
+    <section class="section nutrition-section" id="nutrition">
+      <div class="container">
+        <div class="section-header-center reveal-up">
+          <span class="section-kicker">Nutritional Psychiatry · Science-Backed</span>
+          <h2 class="section-title">Nourish your <em>nervous system.</em></h2>
+          <p class="section-lead">
+            Food is biological information for your brain. Grounded in the landmark SMILES Trial, AHA/WHO low-sodium guidelines, and gut-brain research, <strong>HealMent</strong> includes a built-in Mind-Peace Food Tracker.
+          </p>
+        </div>
+
+        <div class="nutrition-grid">
+          <article class="nutri-card reveal-card">
+            <div class="nutri-top">
+              <span class="nutri-icon">
+                <svg class="art-svg" data-art="bloom" data-grad="grad-midnight" viewBox="0 0 256 256"></svg>
+              </span>
+              <span class="nutri-target">≤ 1,500–2,000 mg/day</span>
+            </div>
+            <h3>Low-Sodium Vascular Calm</h3>
+            <p>High sodium elevates blood pressure and vascular stress reactivity. Following AHA/WHO DASH limits protects cerebral blood flow and steadies your autonomic baseline.</p>
+            <div class="nutri-picks">
+              <span>Unsalted Walnuts</span><span>Fresh Herbs</span><span>Leafy Greens</span><span>Berries</span>
+            </div>
+          </article>
+
+          <article class="nutri-card reveal-card">
+            <div class="nutri-top">
+              <span class="nutri-icon">
+                <svg class="art-svg" data-art="80" data-grad="grad-sky" viewBox="0 0 256 256"></svg>
+              </span>
+              <span class="nutri-target">2+ servings / week</span>
+            </div>
+            <h3>Omega-3 &amp; SMILES Pattern</h3>
+            <p>EPA &amp; DHA reduce neuroinflammation and boost BDNF neuroplasticity. In the clinical SMILES trial, a Mediterranean whole-food diet tripled mood remission rates.</p>
+            <div class="nutri-picks">
+              <span>Wild Salmon</span><span>Sardines</span><span>Chia Seeds</span><span>Olive Oil</span>
+            </div>
+          </article>
+
+          <article class="nutri-card reveal-card">
+            <div class="nutri-top">
+              <span class="nutri-icon">
+                <svg class="art-svg" data-art="76" data-grad="grad-forest" viewBox="0 0 256 256"></svg>
+              </span>
+              <span class="nutri-target">310–420 mg/day</span>
+            </div>
+            <h3>Magnesium &amp; GABA Balance</h3>
+            <p>Often called nature's tranquilizer, dietary magnesium modulates cortisol along the HPA axis, softens physical tension, and supports deeper restorative sleep.</p>
+            <div class="nutri-picks">
+              <span>Pumpkin Seeds</span><span>Spinach</span><span>Avocado</span><span>70% Dark Cocoa</span>
+            </div>
+          </article>
+
+          <article class="nutri-card reveal-card">
+            <div class="nutri-top">
+              <span class="nutri-icon">
+                <svg class="art-svg" data-art="88" data-grad="grad-dawn" viewBox="0 0 256 256"></svg>
+              </span>
+              <span class="nutri-target">1–2 servings / day</span>
+            </div>
+            <h3>Gut-Brain Psychobiotics</h3>
+            <p>Gut microbes produce GABA, serotonin precursors, and anti-inflammatory short-chain fatty acids that signal calm directly to your brain via the vagus nerve.</p>
+            <div class="nutri-picks">
+              <span>Plain Kefir</span><span>Greek Yogurt</span><span>Kimchi</span><span>Oats &amp; Legumes</span>
+            </div>
+          </article>
+
+          <article class="nutri-card reveal-card">
+            <div class="nutri-top">
+              <span class="nutri-icon">
+                <svg class="art-svg" data-art="74" data-grad="grad-gold" viewBox="0 0 256 256"></svg>
+              </span>
+              <span class="nutri-target">Low-Glycemic Pairing</span>
+            </div>
+            <h3>Steady Glucose, Steady Mood</h3>
+            <p>Refined sugar spikes trigger reactive cortisol and adrenaline drops that mimic anxiety. Pairing complex fiber with healthy fats keeps mental energy smooth.</p>
+            <div class="nutri-picks">
+              <span>Steel-Cut Oats</span><span>Lentils</span><span>Almonds</span><span>Quinoa</span>
+            </div>
+          </article>
+
+          <article class="nutri-card reveal-card">
+            <div class="nutri-top">
+              <span class="nutri-icon">
+                <svg class="art-svg" data-art="16" data-grad="grad-midnight" viewBox="0 0 256 256"></svg>
+              </span>
+              <span class="nutri-target">8–10h Before Sleep</span>
+            </div>
+            <h3>Caffeine Cutoff &amp; Hydration</h3>
+            <p>Caffeine disrupts deep slow-wave sleep up to 8–10 hours later, while even mild dehydration heightens tension. Hydrate early and taper caffeine by early afternoon.</p>
+            <div class="nutri-picks">
+              <span>8 Cups Water</span><span>Chamomile</span><span>2 PM Cutoff</span><span>Electrolytes</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="nutrition-cta-banner reveal-up">
+          <div>
+            <strong>Track sodium, brain-calming foods &amp; hydration daily</strong>
+            <p>Open the live Nourish tracker inside the mobile app — saved privately in your browser's local storage. <em>Educational wellness guide; consult your clinician for medical nutrition advice.</em></p>
+          </div>
+          <a href="mobile-app.html#nutrition" class="btn btn-primary btn-lg">
+            <span>Open Food Tracker</span>
+            <svg class="btn-arrow" viewBox="0 0 20 20" fill="none"><path d="M4.5 10h11m0 0-4-4m4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         THE EMOTIONAL ATLAS: DUAL-ROW IRIDESCENT SVG MARQUEE
+    ====================================================== -->
+    <section class="section atlas-section" id="atlas">
+      <div class="container">
+        <div class="section-header-center reveal-up">
+          <span class="section-kicker">The Emotional Atlas</span>
+          <h2 class="section-title">Every feeling has a <em>shape and a sky.</em></h2>
+          <p class="section-lead">
+            Hover over any symbol from our living illustration library to reveal the emotional ritual it represents inside the app.
+          </p>
+        </div>
+      </div>
+
+      <div class="marquee-wrapper">
+        <div class="marquee-track" id="marqueeRow1"></div>
+        <div class="marquee-track marquee-reverse" id="marqueeRow2"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         GENTLE METRICS & HUMAN VOICES
+    ====================================================== -->
+    <section class="section stories-section" id="stories">
+      <div class="container">
+        <div class="metrics-strip reveal-up">
+          <div class="metric-item">
+            <div class="metric-num"><span class="count-up" data-target="4.9" data-decimals="1">0</span><img class="ui-icon" src="assets/icons/star.svg" alt="" aria-hidden="true" /></div>
+            <p>Average rating across iOS &amp; Android</p>
+          </div>
+          <div class="metric-item">
+            <div class="metric-num"><span class="count-up" data-target="2.4" data-decimals="1">0</span>M+</div>
+            <p>Mindful minutes breathed together</p>
+          </div>
+          <div class="metric-item">
+            <div class="metric-num"><span class="count-up" data-target="92" data-decimals="0">0</span>%</div>
+            <p>Report feeling calmer within 7 days</p>
+          </div>
+        </div>
+
+        <div class="stories-grid">
+          <blockquote class="story-card story-tint-1 reveal-card">
+            <svg class="art-svg story-watermark" data-art="bloom" data-grad="grad-dawn" viewBox="0 0 256 256"></svg>
+            <p>“It’s the first mental health app that doesn’t feel like homework. Opening it genuinely feels like stepping onto a quiet balcony at sunrise.”</p>
+            <footer>
+              <strong>Maya Lin</strong>
+              <span>Product Designer · San Francisco</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="story-card story-tint-2 reveal-card">
+            <svg class="art-svg story-watermark" data-art="97" data-grad="grad-forest" viewBox="0 0 256 256"></svg>
+            <p>“The breathing sun and thought-release balloons helped me through the most stressful quarter of my career. Five minutes changes my whole afternoon.”</p>
+            <footer>
+              <strong>Daniel Okafor</strong>
+              <span>Pediatric Resident · London</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="story-card story-tint-3 reveal-card">
+            <svg class="art-svg story-watermark" data-art="20" data-grad="grad-midnight" viewBox="0 0 256 256"></svg>
+            <p>“I used to scroll for an hour before bed. Now I switch to Midnight Sanctuary, listen to a constellation story, and I’m asleep before minute ten.”</p>
+            <footer>
+              <strong>Sofia Morales</strong>
+              <span>Architect · Barcelona</span>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         GRAND FINALE HORIZON CTA
+    ====================================================== -->
+    <section class="section cta-section" id="download">
+      <div class="container">
+        <div class="cta-horizon-card reveal-up">
+          <!-- Composed Rising Horizon SVG Scene (Clean, Non-Colliding Layout) -->
+          <div class="cta-diorama" aria-hidden="true">
+            <svg class="art-svg cta-hills" data-art="93" data-grad="grad-theme" viewBox="0 0 256 256"></svg>
+            <svg class="art-svg cta-balloon" data-art="97" data-grad="grad-iridescent" viewBox="0 0 256 256"></svg>
+            <svg class="art-svg cta-birds" data-art="29" data-grad="grad-theme" viewBox="0 0 256 256"></svg>
+            <svg class="art-svg cta-stars" data-art="21" data-grad="grad-gold" viewBox="0 0 256 256"></svg>
+          </div>
+
+          <div class="cta-content">
+            <div class="cta-sunrise-emblem" aria-hidden="true">
+              <svg class="art-svg cta-sunrise" data-art="35" data-grad="grad-gold" viewBox="0 0 256 256"></svg>
+            </div>
+            <span class="section-kicker">Begin Today · Free to Start</span>
+            <h2 class="cta-title">Begin your <em>quiet chapter.</em></h2>
+            <p class="cta-lead">
+              Download <strong>HealMent</strong> on iOS and Android, or receive a gentle weekly mindfulness note in your inbox.
+            </p>
+
+            <div class="store-buttons">
+              <a href="mobile-app.html" class="btn btn-primary btn-lg">
+                <span>Launch Mobile Web App Now</span>
+                <svg class="btn-arrow" viewBox="0 0 20 20" fill="none"><path d="M4.5 10h11m0 0-4-4m4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+              <a href="https://apps.apple.com/us/app/healment/id1658941963?platform=iphone" target="_blank" rel="noopener noreferrer" class="store-btn" id="iosBtn">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"/></svg>
+                <div>
+                  <span>Download on the</span>
+                  <strong>App Store</strong>
+                </div>
+              </a>
+              <a href="https://play.google.com/store/apps/details?id=srikanth.mobileapps.healment" target="_blank" rel="noopener noreferrer" class="store-btn" id="androidBtn">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.61 1.814L13.793 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .61-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.493-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/></svg>
+                <div>
+                  <span>Get it on</span>
+                  <strong>Google Play</strong>
+                </div>
+              </a>
+            </div>
+
+            <form class="calm-newsletter" id="calmForm">
+              <input type="email" id="calmEmail" placeholder="Enter your email for a calm Sunday note..." required aria-label="Email address" />
+              <button type="submit" class="btn btn-primary">Send Note</button>
+            </form>
+            <p class="form-feedback" id="formFeedback" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark small">
+          <svg class="art-svg" data-art="bloom" data-grad="grad-theme" viewBox="0 0 256 256"></svg>
+        </span>
+        <div>
+          <strong>HealMent</strong>
+          <p>Crafted with calm, empathy, and living line art.</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#breathe">Breathe</a>
+        <a href="#landscapes">Landscapes</a>
+        <a href="#inside">Inside the App</a>
+        <a href="privacy_policy.html">Privacy</a>
+        <a href="terms_of_service.html">Terms</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <p class="footer-copy">© 2026 HealMent. Take a breath today.</p>
+    </div>
+  </footer>
+
+  <!-- Fullscreen iOS Screenshot Lightbox -->
+  <div class="shot-lightbox" id="shotLightbox" role="dialog" aria-modal="true" aria-label="iOS App Screenshot Preview">
+    <button type="button" class="shot-lightbox__close" id="shotLightboxClose" aria-label="Close preview">✕</button>
+    <div class="shot-lightbox__inner">
+      <div class="shot-lightbox__phone">
+        <img id="shotLightboxImg" src="" alt="" />
+      </div>
+      <p class="shot-lightbox__caption" id="shotLightboxCaption"></p>
+      <div class="shot-lightbox__nav">
+        <button type="button" class="shot-lightbox__btn" id="shotLightboxPrev">← Previous</button>
+        <button type="button" class="shot-lightbox__btn" id="shotLightboxNext">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Curated SVG Vector Library -->
+  <script src="assets/svg-library.js"></script>
+  <!-- GSAP 3 + ScrollTrigger + Draggable -->
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Draggable.min.js"></script>
+  <script src="assets/vendor/SplitText.min.js"></script>
+  <script src="assets/vendor/ScrambleTextPlugin.min.js"></script>
+  <script src="assets/vendor/CustomEase.min.js"></script>
+  <!-- Lenis inertial smooth scrolling, driven by the GSAP ticker -->
+  <script src="assets/vendor/lenis.min.js"></script>
+  <!-- Motion & Interactive Experience -->
+  <script src="app.js"></script>
+  <!-- Cinematic motion layer: preloader, split-text, scroll choreography, cursor, physics -->
+  <script src="motion.js"></script>
 </body>
 </html>
